@@ -26,7 +26,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
   width: 100vw;
-  min-height: clamp(32rem, 100vh, 52rem);
+  height: 100dvh;
   margin-left: calc(50% - 50vw);
   padding: 2rem max(calc((100vw - 1200px) / 2), 1.5rem);
 }
