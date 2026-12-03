@@ -69,9 +69,7 @@ export default function Register() {
         className="auth-panel auth-panel--register"
         aria-labelledby="auth-title"
       >
-        <h1 id="auth-title">
-          ¡Bienvenido!
-        </h1>
+        <h1 id="auth-title">¡Bienvenido!</h1>
         <span className="auth-description">
           Regístrate para crear tu cuenta
         </span>
@@ -139,7 +137,13 @@ export default function Register() {
             }}
           />
 
-          <button className="auth-submit" type="submit" disabled={loading}>
+          <button
+            className={
+              loading ? "auth-submit auth-submit--loading" : "auth-submit"
+            }
+            type="submit"
+            disabled={loading}
+          >
             {loading ? "Registrando..." : "Registrarse"}
           </button>
         </form>

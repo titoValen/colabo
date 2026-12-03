@@ -88,7 +88,13 @@ export default function Login() {
             <Link to="/recuperar-contrasena">¿Olvidaste tu contraseña?</Link>
           </p>
 
-          <button className="auth-submit" type="submit" disabled={loading}>
+          <button
+            className={
+              loading ? "auth-submit auth-submit--loading" : "auth-submit"
+            }
+            type="submit"
+            disabled={loading}
+          >
             {loading ? "Ingresando..." : "Iniciar sesión"}
           </button>
         </form>
