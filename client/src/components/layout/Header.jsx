@@ -25,21 +25,13 @@ export default function Header() {
         aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
         onClick={() => setIsMenuOpen((isOpen) => !isOpen)}
       >
-        <img src={MenuIcon} alt="" />
+        <img src={isMenuOpen ? CloseIcon : MenuIcon} alt="" />
       </button>
       <nav
         id="header-navigation"
         className={`header-nav${isMenuOpen ? " header-nav--open" : ""}`}
         aria-label="Navegación principal"
       >
-        <button
-          className="header-nav-close"
-          type="button"
-          aria-label="Cerrar menú"
-          onClick={closeMenu}
-        >
-          <img src={CloseIcon} alt="" />
-        </button>
         <Link className="header-nav-link header-nav-link-secundary" to="/precios" onClick={closeMenu}>
           Precios
         </Link>
@@ -58,14 +50,6 @@ export default function Header() {
           Registrarse
         </Link>
       </nav>
-      {isMenuOpen && (
-        <button
-          className="header-menu-overlay"
-          type="button"
-          aria-label="Cerrar menú"
-          onClick={closeMenu}
-        />
-      )}
     </header>
   );
 }
