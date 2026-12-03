@@ -101,6 +101,17 @@
   gap: 1.5rem;
 }
 
+.dashboard-aside .dashboard-card {
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background-color: rgb(255 255 255 / 0.7);
+  box-shadow: 0 4px 16px rgb(36 59 83 / 0.06);
+}
+
+.dashboard-aside .dashboard-card .dashboard-card-message {
+  margin-top: 0.25rem;
+}
+
 .dashboard-panel {
   padding: 1.5rem;
   border-radius: 1rem;
@@ -194,20 +205,15 @@
   padding: 0.75rem 1rem;
   border: none;
   border-radius: 0.5rem;
-  background-color: var(--color-orange);
+  background-color: var(--color-fur);
   color: var(--color-white);
-  font-family: var(--font-body);
   font-weight: 700;
   cursor: pointer;
+  transition: background 0.3s ease;
 }
 
 .dashboard-new-group-button:hover {
-  background-color: var(--color-fur);
-}
-
-.dashboard-new-group-button:focus-visible {
-  outline: 2px solid var(--color-blue);
-  outline-offset: 2px;
+  background-color: var(--color-orange);
 }
 
 .dashboard-groups {

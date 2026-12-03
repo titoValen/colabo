@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
+import { fetchDashboardSummary } from "@/services/dashboard";
 import AppLayout from "@components/layout/AppLayout";
 import ProfileSummary from "@components/profile/ProfileSummary";
 import ProfilePersonalInfo from "@components/profile/ProfilePersonalInfo";
@@ -11,7 +12,7 @@ import "@/styles/profile/profile.css";
 const DEFAULT_AVATAR_COLOR = "#cb4528";
 
 export default function Profile() {
-  const { user, updateProfile } = useAuth();
+  const { token, user, updateProfile } = useAuth();
   const savedAvatar = user?.avatar_preference;
   const savedColor = savedAvatar?.avatar_color ?? DEFAULT_AVATAR_COLOR;
   const savedStyle = savedAvatar?.avatar_style ?? "initials";
@@ -20,6 +21,31 @@ export default function Profile() {
   const [avatarColor, setAvatarColor] = useState(savedColor);
   const [avatarStyle, setAvatarStyle] = useState(savedStyle);
   const [blobatarShape, setBlobatarShape] = useState(savedShape);
+  const [summary, setSummary] = useState(null);
+  const [loadingSummary, setLoadingSummary] = useState(true);
+  const [summaryError, setSummaryError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+
+    fetchDashboardSummary({ token })
+      .then((data) => {
+        if (active) {
+          setSummary(data);
+          setSummaryError("");
+        }
+      })
+      .catch((error) => {
+        if (active) setSummaryError(error.message);
+      })
+      .finally(() => {
+        if (active) setLoadingSummary(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [token]);
 
   const hasAvatarChanges =
     avatarColor !== savedColor ||
@@ -46,6 +72,9 @@ export default function Profile() {
         blobatarShape={blobatarShape}
         avatarColor={avatarColor}
         avatarStyle={avatarStyle}
+        summary={summary}
+        loading={loadingSummary}
+        error={summaryError}
       />
 
       <div className="profile-grid">

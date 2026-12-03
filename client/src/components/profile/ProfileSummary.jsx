@@ -3,15 +3,33 @@ import GroupsIcon from "@/assets/icons/groups.svg";
 import TasksIcon from "@/assets/icons/tasks-sidebar.svg";
 import EventsIcon from "@/assets/icons/events.svg";
 
-const STATS = [
-  { label: "Grupos", icon: GroupsIcon },
-  { label: "Tareas completadas", icon: TasksIcon },
-  { label: "Eventos", icon: EventsIcon },
-];
+export default function ProfileSummary({
+  name,
+  seed,
+  blobatarShape,
+  avatarColor,
+  avatarStyle,
+  summary,
+  loading,
+  error,
+}) {
+  const stats = [
+    { label: "Grupos", icon: GroupsIcon, value: summary?.groups?.total },
+    {
+      label: "Tareas completadas",
+      icon: TasksIcon,
+      value: summary?.commitments?.completed,
+    },
+    {
+      label: "Próximos eventos",
+      icon: EventsIcon,
+      value: summary?.upcoming_events,
+    },
+  ];
+  const show = (value) => (loading || error || value == null ? "—" : value);
 
-export default function ProfileSummary({ name, seed, blobatarShape, avatarColor, avatarStyle }) {
   return (
-    <section className="profile-card profile-summary">
+    <section className="profile-card profile-summary" aria-busy={loading}>
       <ProfileAvatar
         name={name}
         seed={seed}
@@ -27,14 +45,19 @@ export default function ProfileSummary({ name, seed, blobatarShape, avatarColor,
       </div>
 
       <ul className="profile-stats">
-        {STATS.map(({ label, icon }) => (
+        {stats.map(({ label, icon, value }) => (
           <li key={label} className="profile-stat">
             <img src={icon} alt="" />
-            <strong>—</strong>
+            <strong>{show(value)}</strong>
             <span>{label}</span>
           </li>
         ))}
       </ul>
+      {error && (
+        <p className="profile-summary-error" role="alert">
+          No se pudo cargar el resumen.
+        </p>
+      )}
     </section>
   );
 }
