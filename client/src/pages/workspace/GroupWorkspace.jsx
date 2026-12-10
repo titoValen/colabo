@@ -198,7 +198,7 @@ export default function GroupWorkspace() {
     });
     if (mountedEditor.getCurrentPageShapes().length === 0) {
       INITIAL_MODULES.forEach(({ tool, x, y, text }) => createModule(mountedEditor, tool, x, y, text));
-      editor.zoomToFit({ animation: { duration: 350 } });
+      mountedEditor.zoomToFit({ animation: { duration: 350 } });
     }
   };
 
