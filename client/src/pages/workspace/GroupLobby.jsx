@@ -162,6 +162,11 @@ export default function GroupLobby() {
                 </p>
               )}
             </div>
+            <div className="lobby-hero-actions">
+              <Link to={`/grupos/${groupId}/espacio`} className="btn btn-primary">
+                Abrir espacio colaborativo
+              </Link>
+            </div>
           </div>
         </section>
 

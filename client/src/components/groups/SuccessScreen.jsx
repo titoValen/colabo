@@ -18,14 +18,14 @@ export default function SuccessScreen({ groupName, onContinue, delayMs }) {
       </figure>
       <h2>¡Tu grupo está listo!</h2>
       <p>
-        Creamos <strong>{groupName}</strong>. Te llevamos al lobby, donde vas a
-        centralizar actividades, integrantes, acuerdos y responsabilidades.
+        Creamos <strong>{groupName}</strong>. Te llevamos a su espacio
+        colaborativo para empezar a organizarse.
       </p>
       <div className="wizard-success-bar" aria-hidden="true">
         <span />
       </div>
       <button type="button" className="btn btn-primary" onClick={onContinue}>
-        Ir al lobby ahora
+        Ir al espacio colaborativo
       </button>
     </section>
   );

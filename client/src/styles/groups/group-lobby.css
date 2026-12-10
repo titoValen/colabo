@@ -136,6 +136,18 @@
   white-space: pre-wrap;
 }
 
+.lobby-hero-actions {
+  display: flex;
+  align-items: flex-start;
+  margin-left: auto;
+  padding-top: 0.75rem;
+}
+
+.lobby-hero-actions .btn {
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
 .lobby-badges {
   display: flex;
   flex-wrap: wrap;
@@ -263,6 +275,16 @@
 @media (max-width: 640px) {
   .lobby-hero-body {
     flex-direction: column;
+  }
+
+  .lobby-hero-actions {
+    width: 100%;
+    margin-left: 0;
+    padding-top: 0;
+  }
+
+  .lobby-hero-actions .btn {
+    width: 100%;
   }
 
   .lobby-invite {
