@@ -84,6 +84,20 @@
 
 @media (max-width: 1255px) {
   .dashboard-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .dashboard-summary-grid {
     grid-template-columns: 1fr;
+  }
+
+  .dashboard-summary-card {
+    padding: 1.25rem;
+  }
+
+  .dashboard-summary-card-value {
+    font-size: 2.25rem;
   }
 }

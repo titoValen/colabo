@@ -5,16 +5,30 @@ import ColaboLogo from "@/assets/colabo_isotipo.svg";
 import "@/styles/layout/app.css";
 
 export default function AppLayout({ children }) {
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(() =>
+    typeof window === "undefined"
+      ? true
+      : !window.matchMedia("(max-width: 768px)").matches,
+  );
   const [header, ...content] = Children.toArray(children);
 
   const toggleSidebar = () => setIsSidebarOpen((isOpen) => !isOpen);
+
+  const closeSidebarOnMobile = () => {
+    if (window.matchMedia("(max-width: 768px)").matches) {
+      setIsSidebarOpen(false);
+    }
+  };
 
   return (
     <div
       className={`app-layout${isSidebarOpen ? "" : " is-sidebar-collapsed"}`}
     >
-      <AppSidebar isOpen={isSidebarOpen} onToggle={toggleSidebar} />
+      <AppSidebar
+        isOpen={isSidebarOpen}
+        onToggle={toggleSidebar}
+        onNavigate={closeSidebarOnMobile}
+      />
 
       <main className="app-main">
         <div className="app-main-header">

@@ -61,7 +61,7 @@ const NAV_ITEMS = [
   },
 ];
 
-export default function AppSidebar({ isOpen, onToggle }) {
+export default function AppSidebar({ isOpen, onToggle, onNavigate }) {
   const location = useLocation();
 
   const currentSection = NAV_ITEMS.find(
@@ -77,6 +77,7 @@ export default function AppSidebar({ isOpen, onToggle }) {
           to="/dashboard"
           className="app-sidebar-logo"
           aria-label="Colabo, ir al inicio"
+          onClick={onNavigate}
         >
           <img src={Logo} alt="" />
         </Link>
@@ -100,6 +101,7 @@ export default function AppSidebar({ isOpen, onToggle }) {
               <NavLink
                 to={path}
                 className={currentSection?.path === path ? "app-nav-link active" : "app-nav-link"}
+                onClick={onNavigate}
               >
                 <img src={icon} alt={alt} />
                 <span>{label}</span>
