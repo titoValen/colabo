@@ -18,6 +18,7 @@ class PollController extends Controller
         $this->ensureGroupMember($request->user(), $group);
 
         $polls = $group->polls()
+            ->whereNull('completed_at')
             ->with(['options' => fn ($query) => $query->withCount('votes')])
             ->latest('id')
             ->get();
@@ -106,6 +107,15 @@ class PollController extends Controller
         return response()->json($this->present($poll->fresh(['options']), $request->user()));
     }
 
+    public function complete(Request $request, Poll $poll)
+    {
+        $this->ensurePollMember($request->user(), $poll);
+
+        $poll->update(['completed_at' => now()]);
+
+        return response()->json($this->present($poll->fresh(['options']), $request->user()));
+    }
+
     private function present(Poll $poll, User $user): array
     {
         $poll->load(['options' => fn ($query) => $query->withCount('votes')]);
@@ -118,7 +128,9 @@ class PollController extends Controller
             'title' => $poll->title,
             'description' => $poll->description,
             'closes_at' => $poll->closes_at,
-            'closed' => $poll->closes_at?->isPast() ?? false,
+            'completed_at' => $poll->completed_at,
+            'completed' => $poll->completed_at !== null,
+            'closed' => $poll->completed_at !== null || ($poll->closes_at?->isPast() ?? false),
             'multiple_choices' => $poll->multiple_choices,
             'created_at' => $poll->created_at,
             'total_votes' => $totalVotes,

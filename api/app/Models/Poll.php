@@ -15,12 +15,14 @@ class Poll extends Model
         'title',
         'description',
         'closes_at',
+        'completed_at',
         'multiple_choices',
         'created_at',
     ];
 
     protected $casts = [
         'closes_at' => 'datetime',
+        'completed_at' => 'datetime',
         'multiple_choices' => 'boolean',
         'created_at' => 'datetime',
     ];
