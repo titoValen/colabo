@@ -24,8 +24,8 @@ import "@/styles/groups/group-wizard.css";
 
 const REDIRECT_DELAY_MS = 3200;
 
-const getLobbyTarget = ({ group, imageFailed }) => [
-  `/grupos/${group.id}`,
+const getWorkspaceTarget = ({ group, imageFailed }) => [
+  `/grupos/${group.id}/espacio`,
   { replace: true, state: { justCreated: true, imageFailed } },
 ];
 
@@ -124,12 +124,12 @@ export default function NewGroup() {
     headingRef.current?.focus({ preventScroll: true });
   }, [step]);
 
-  // Tras crear el grupo, se muestra la confirmación y se pasa al lobby.
+  // Tras crear el grupo, se muestra la confirmación y se pasa al workspace.
   useEffect(() => {
     if (!created) return undefined;
 
     const timer = setTimeout(
-      () => navigate(...getLobbyTarget(created)),
+      () => navigate(...getWorkspaceTarget(created)),
       REDIRECT_DELAY_MS,
     );
 
@@ -336,7 +336,7 @@ export default function NewGroup() {
           <SuccessScreen
             groupName={created.group.name}
             delayMs={REDIRECT_DELAY_MS}
-            onContinue={() => navigate(...getLobbyTarget(created))}
+            onContinue={() => navigate(...getWorkspaceTarget(created))}
           />
         ) : (
           <form className="wizard-stage" key={step} onSubmit={handleSubmit} noValidate>

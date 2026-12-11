@@ -70,6 +70,11 @@ class Group extends Model
         return $this->hasMany(Event::class, 'group_id', 'id');
     }
 
+    public function polls()
+    {
+        return $this->hasMany(Poll::class, 'group_id', 'id');
+    }
+
     public function agreements()
     {
         return $this->hasMany(Agreement::class, 'group_id', 'id');
