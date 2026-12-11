@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\GroupController;
 use App\Http\Controllers\Api\MessageController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\OnboardingController;
+use App\Http\Controllers\Api\PollController;
 use App\Http\Controllers\Api\PresenceController;
 use App\Http\Controllers\Api\PushSubscriptionController;
 use App\Http\Controllers\Api\PasswordController;
@@ -28,6 +29,12 @@ Route::middleware('auth:sanctum')->group(function () {
   Route::post('/onboarding', [OnboardingController::class, 'store']);
 
   Route::apiResource('events', EventController::class);
+
+  Route::get('/groups/{group}/polls', [PollController::class, 'index']);
+  Route::post('/groups/{group}/polls', [PollController::class, 'store']);
+  Route::get('/polls/{poll}', [PollController::class, 'show']);
+  Route::post('/polls/{poll}/votes', [PollController::class, 'vote']);
+  Route::delete('/polls/{poll}/votes', [PollController::class, 'removeVote']);
 
   Route::apiResource('groups', GroupController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
   Route::post('/groups/{group}/images', [GroupController::class, 'storeImages']);
