@@ -149,14 +149,16 @@
   padding: 0.875rem 0;
 }
 
-.profile-delete-icon {
+.profile-delete-icon,
+.profile-logout-icon {
   width: 1.25rem;
   height: 1.25rem;
   flex-shrink: 0;
 }
 
 .profile-delete-button,
-.profile-delete-confirm {
+.profile-delete-confirm,
+.profile-logout-button {
   flex-shrink: 0;
   padding: 0.5rem 1rem;
   border: none;
@@ -168,6 +170,18 @@
   font-weight: 700;
   cursor: pointer;
   font-family: var(--font-body);
+}
+
+.profile-logout-button {
+  border: 1px solid var(--color-blue);
+  background: transparent;
+  color: var(--color-blue);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.profile-logout-button:hover {
+  background: var(--color-blue);
+  color: var(--color-white);
 }
 
 .profile-delete-button:hover,
