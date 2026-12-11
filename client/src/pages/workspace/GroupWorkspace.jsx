@@ -678,11 +678,6 @@ function WorkspaceLibrary({
           ))}
         </div>
       )}
-
-      <div className="workspace-library-footer">
-        <span className="workspace-live-dot" aria-hidden="true" />
-        <span>Canvas local listo para colaborar</span>
-      </div>
     </aside>
   );
 }
