@@ -30,20 +30,21 @@ export default function ProfileSummary({
 
   return (
     <section className="profile-card profile-summary" aria-busy={loading}>
-      <ProfileAvatar
-        name={name}
-        seed={seed}
-        shape={blobatarShape}
-        color={avatarColor}
-        style={avatarStyle}
-        size="lg"
-      />
+      <div className="profile-summary-header">
+        <ProfileAvatar
+          name={name}
+          seed={seed}
+          shape={blobatarShape}
+          color={avatarColor}
+          style={avatarStyle}
+          size="lg"
+        />
 
-      <div className="profile-summary-info">
-        <h2 className="profile-summary-name">{name}</h2>
-        <span className="profile-plan-badge">Plan gratuito</span>
+        <div className="profile-summary-info">
+          <h2 className="profile-summary-name">{name}</h2>
+          <span className="profile-plan-badge">Plan gratuito</span>
+        </div>
       </div>
-
       <ul className="profile-stats">
         {stats.map(({ label, icon, value }) => (
           <li key={label} className="profile-stat">
