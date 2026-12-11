@@ -5,6 +5,7 @@ import { apiFetch } from "@/services/api";
 import LockIcon from "@/assets/icons/lock.svg";
 import ShieldIcon from "@/assets/icons/shield.svg";
 import ChevronIcon from "@/assets/icons/chevron_down.svg";
+import LogoutIcon from "@/assets/icons/logout.svg";
 import "@/styles/profile/profile-security.css";
 
 const MIN_PASSWORD_LENGTH = 8;
@@ -16,7 +17,15 @@ const EMPTY_FORM = {
   password_confirmation: "",
 };
 
-function PasswordField({ label, name, autoComplete, value, error, showPassword, ...inputProps }) {
+function PasswordField({
+  label,
+  name,
+  autoComplete,
+  value,
+  error,
+  showPassword,
+  ...inputProps
+}) {
   const id = `security-${name}`;
   const errorId = `${id}-error`;
 
@@ -45,6 +54,7 @@ function PasswordField({ label, name, autoComplete, value, error, showPassword, 
 
 export default function ProfileSecurity() {
   const { token, deleteAccount } = useAuth();
+  const { logout } = useAuth();
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
   const [form, setForm] = useState(EMPTY_FORM);
@@ -87,7 +97,9 @@ export default function ProfileSecurity() {
     }
 
     if (form.password === form.current_password) {
-      setErrors({ password: ["La nueva contraseña debe ser distinta a la actual."] });
+      setErrors({
+        password: ["La nueva contraseña debe ser distinta a la actual."],
+      });
       return;
     }
 
@@ -122,6 +134,11 @@ export default function ProfileSecurity() {
       setDeleteError(error.message);
       setIsDeleting(false);
     }
+  };
+
+  const handleLogout = async () => {
+    await logout();
+    navigate("/iniciar-sesion", { replace: true });
   };
 
   return (
@@ -214,7 +231,11 @@ export default function ProfileSecurity() {
               </label>
 
               <div className="profile-security-actions">
-                <button type="submit" className="btn btn-primary" disabled={isSaving}>
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  disabled={isSaving}
+                >
                   {isSaving ? "Guardando…" : "Guardar contraseña"}
                 </button>
                 <button
@@ -228,6 +249,25 @@ export default function ProfileSecurity() {
               </div>
             </form>
           )}
+        </li>
+
+        <li className="profile-nav-group">
+          <div className="profile-delete-account">
+            <img src={LogoutIcon} alt="" className="profile-logout-icon" />
+            <span className="profile-nav-text">
+              <span className="profile-nav-title">Cerrar sesión</span>
+              <span className="profile-nav-description">
+                Se cerrará la sesión y se eliminarán los datos de la sesión.
+              </span>
+            </span>
+            <button
+              type="button"
+              className="btn profile-logout-button"
+              onClick={handleLogout}
+            >
+              Cerrar sesión
+            </button>
+          </div>
         </li>
 
         <li className="profile-nav-group">
