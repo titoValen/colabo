@@ -29,6 +29,8 @@ Route::middleware('auth:sanctum')->group(function () {
   Route::post('/onboarding', [OnboardingController::class, 'store']);
 
   Route::apiResource('events', EventController::class);
+  Route::patch('/events/{event}/attendance', [EventController::class, 'attendance']);
+  Route::patch('/events/{event}/position', [EventController::class, 'position']);
 
   Route::get('/groups/{group}/polls', [PollController::class, 'index']);
   Route::post('/groups/{group}/polls', [PollController::class, 'store']);

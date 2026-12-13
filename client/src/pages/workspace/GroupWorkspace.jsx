@@ -66,6 +66,9 @@ const EMPTY_EVENT = {
   description: "",
   date: "",
   time: "20:00",
+  location_name: "",
+  location_address: "",
+  status: "organizing",
 };
 
 const EMPTY_POLL = {
@@ -134,9 +137,7 @@ class PollCardShapeUtil extends BaseBoxShapeUtil {
 
     return (
       <HTMLContainer className="colabo-poll-shape">
-        <div className="colabo-poll-shape__eyebrow">
-          RESULTADOS DE ENCUESTA
-        </div>
+        <div className="colabo-poll-shape__eyebrow">RESULTADOS DE ENCUESTA</div>
         <h3 className="colabo-poll-shape__title">{shape.props.title}</h3>
 
         <div className="colabo-poll-shape__options">
@@ -155,7 +156,9 @@ class PollCardShapeUtil extends BaseBoxShapeUtil {
                 disabled={shape.props.closed}
                 aria-pressed={selectedOptionIds.includes(option.id)}
                 aria-label={`${
-                  selectedOptionIds.includes(option.id) ? "Quitar voto de" : "Votar por"
+                  selectedOptionIds.includes(option.id)
+                    ? "Quitar voto de"
+                    : "Votar por"
                 } ${option.label}`}
               >
                 <span
@@ -185,7 +188,9 @@ class PollCardShapeUtil extends BaseBoxShapeUtil {
             {shape.props.totalVotes} voto
             {shape.props.totalVotes === 1 ? "" : "s"}
           </span>
-          <span>{shape.props.closed ? "Encuesta cerrada" : "Encuesta activa"}</span>
+          <span>
+            {shape.props.closed ? "Encuesta cerrada" : "Encuesta activa"}
+          </span>
         </div>
       </HTMLContainer>
     );
@@ -194,6 +199,148 @@ class PollCardShapeUtil extends BaseBoxShapeUtil {
   getIndicatorPath(shape) {
     const path = new Path2D();
     path.roundRect(0, 0, shape.props.w, shape.props.h, 20);
+    return path;
+  }
+}
+
+const eventCardProps = {
+  w: T.number,
+  h: T.number,
+  eventId: T.number,
+  title: T.string,
+  description: T.string,
+  startsAt: T.string,
+  location: T.string,
+  confirmed: T.number,
+  total: T.number,
+  status: T.string,
+  avatars: T.arrayOf(T.string),
+};
+
+const EVENT_STATUS_LABELS = {
+  draft: "Borrador",
+  organizing: "Organizando",
+  confirmed: "Confirmada",
+  finished: "Finalizada",
+  cancelled: "Cancelada",
+};
+
+class EventCardShapeUtil extends BaseBoxShapeUtil {
+  static type = "event-card";
+  static props = eventCardProps;
+  getDefaultProps() {
+    return {
+      w: 430,
+      h: 350,
+      eventId: 0,
+      title: "Nueva juntada",
+      description: "",
+      startsAt: "",
+      location: "",
+      confirmed: 0,
+      total: 0,
+      status: "organizing",
+      avatars: [],
+    };
+  }
+  getGeometry(shape) {
+    return new Rectangle2d({
+      width: shape.props.w,
+      height: shape.props.h,
+      isFilled: true,
+    });
+  }
+  component(shape) {
+    const open = (mode) => (event) => {
+      event.stopPropagation();
+      window.dispatchEvent(
+        new CustomEvent("colabo:event-open", {
+          detail: { eventId: shape.props.eventId, mode },
+        }),
+      );
+    };
+    return (
+      <HTMLContainer className="colabo-event-shape">
+        <div className="colabo-event-shape__topline">
+          <span className="colabo-event-shape__calendar" aria-hidden="true">
+            ▣
+          </span>
+          <strong>Juntada</strong>
+          <span
+            className={`colabo-event-shape__status colabo-event-shape__status--${shape.props.status}`}
+          >
+            {EVENT_STATUS_LABELS[shape.props.status] ?? "Organizando"}
+          </span>
+          <button
+            type="button"
+            className="colabo-event-shape__more"
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={open("detail")}
+            aria-label="Ver detalle"
+          >
+            ⋯
+          </button>
+        </div>
+        <h3>{shape.props.title}</h3>
+        <p className="colabo-event-shape__description">
+          {shape.props.description || "Una noche para juntarnos y disfrutar."}
+        </p>
+        <div className="colabo-event-shape__rule" />
+        <div className="colabo-event-shape__facts">
+          <div>
+            <span className="colabo-event-shape__fact-icon">◫</span>
+            <span>
+              <b>{shape.props.startsAt || "Fecha por definir"}</b>
+              <small>Horario del encuentro</small>
+            </span>
+          </div>
+          <div>
+            <span className="colabo-event-shape__fact-icon">⌖</span>
+            <span>
+              <b>{shape.props.location || "Lugar por definir"}</b>
+              <small>Ubicación</small>
+            </span>
+          </div>
+        </div>
+        <div className="colabo-event-shape__rule" />
+        <div className="colabo-event-shape__people">
+          <span className="colabo-event-shape__fact-icon">♧</span>
+          <b>
+            {shape.props.confirmed} de {shape.props.total || 0} integrantes
+          </b>
+        </div>
+        <div className="colabo-event-shape__avatars">
+          {shape.props.avatars.slice(0, 6).map((avatar, index) => (
+            <span key={`${avatar}-${index}`}>{avatar}</span>
+          ))}
+          {shape.props.total > 6 && (
+            <span className="colabo-event-shape__extra">
+              +{shape.props.total - 6}
+            </span>
+          )}
+        </div>
+        <div className="colabo-event-shape__actions">
+          <button
+            type="button"
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={open("edit")}
+          >
+            ✎ Editar
+          </button>
+          <button
+            type="button"
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={open("detail")}
+          >
+            Ver detalle
+          </button>
+        </div>
+      </HTMLContainer>
+    );
+  }
+  getIndicatorPath(shape) {
+    const path = new Path2D();
+    path.roundRect(0, 0, shape.props.w, shape.props.h, 22);
     return path;
   }
 }
@@ -223,6 +370,9 @@ function eventDraftFromEvent(event) {
     time: Number.isNaN(date.getTime())
       ? "20:00"
       : date.toTimeString().slice(0, 5),
+    location_name: event.location_name ?? "",
+    location_address: event.location_address ?? "",
+    status: event.status ?? "organizing",
   };
 }
 
@@ -238,18 +388,8 @@ function pollDraftFromPoll(poll) {
   };
 }
 
-function eventShapeText(event) {
-  return [
-    "JUNTADA",
-    event.title,
-    formatEventDate(event.starts_at),
-    event.description || "Toca editar para agregar detalles",
-  ].join("\n");
-}
-
 function createModule(editor, type, x, y, text) {
   const tool = getTool(type);
-
   editor.createShape({
     id: createShapeId(),
     type: "geo",
@@ -271,44 +411,58 @@ function createModule(editor, type, x, y, text) {
   });
 }
 
+function eventCardData(event) {
+  const date = event.starts_at ? new Date(event.starts_at) : null;
+  const validDate = date && !Number.isNaN(date.getTime());
+  const attendees = event.attendances ?? [];
+  return {
+    title: event.title || "Nueva juntada",
+    description: event.description || "",
+    startsAt: validDate
+      ? new Intl.DateTimeFormat("es", {
+          weekday: "short",
+          day: "numeric",
+          month: "short",
+          hour: "2-digit",
+          minute: "2-digit",
+        }).format(date)
+      : "",
+    location: event.location_name || "",
+    confirmed:
+      event.confirmed_count ??
+      attendees.filter((item) => item.status === "confirmed").length,
+    total: attendees.length || event.group?.users_count || 0,
+    status: event.status || "organizing",
+    avatars: attendees
+      .filter((item) => item.status === "confirmed")
+      .map((item) => item.user?.name?.charAt(0)?.toUpperCase() || "?"),
+  };
+}
+
 function createEventShape(editor, event, position = {}) {
   const shapeId = createShapeId();
-
+  const data = eventCardData(event);
   editor.createShape({
     id: shapeId,
-    type: "geo",
-    x: position.x ?? 850,
-    y: position.y ?? 330,
-    props: {
-      geo: "rectangle",
-      w: 280,
-      h: 170,
-      color: "red",
-      fill: "solid",
-      dash: "draw",
-      size: "m",
-      font: "sans",
-      align: "start",
-      verticalAlign: "start",
-      richText: toRichText(eventShapeText(event)),
-    },
-    meta: {
-      colaboType: "event",
-      eventId: event.id,
-    },
+    type: "event-card",
+    x: event.position_x ?? position.x ?? 420,
+    y: event.position_y ?? position.y ?? 90,
+    props: { w: 430, h: 350, eventId: event.id, ...data },
+    meta: { colaboType: "event", eventId: event.id },
   });
-
   return shapeId;
 }
 
 function updateEventShape(editor, shapeId, event) {
-  if (!shapeId) return;
-
+  if (!editor || !shapeId) return;
+  const currentShape = editor.getShape(shapeId);
   editor.updateShape({
     id: shapeId,
-    type: "geo",
+    type: "event-card",
     props: {
-      richText: toRichText(eventShapeText(event)),
+      ...currentShape?.props,
+      eventId: event.id,
+      ...eventCardData(event),
     },
   });
 }
@@ -460,6 +614,45 @@ function EventEditorPanel({
             />
           </label>
         </div>
+
+        <div className="workspace-event-fields">
+          <label>
+            Lugar
+            <input
+              maxLength="255"
+              value={draft.location_name}
+              onChange={(event) =>
+                onChange("location_name", event.target.value)
+              }
+              placeholder="Ej. Casa de Martina"
+            />
+          </label>
+          <label>
+            Estado
+            <select
+              value={draft.status}
+              onChange={(event) => onChange("status", event.target.value)}
+            >
+              <option value="draft">Borrador</option>
+              <option value="organizing">Organizando</option>
+              <option value="confirmed">Confirmada</option>
+              <option value="finished">Finalizada</option>
+              <option value="cancelled">Cancelada</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          Dirección o referencia
+          <input
+            maxLength="255"
+            value={draft.location_address}
+            onChange={(event) =>
+              onChange("location_address", event.target.value)
+            }
+            placeholder="Ej. Palermo, Buenos Aires"
+          />
+        </label>
 
         <div className="workspace-event-preview">
           <span
@@ -774,11 +967,20 @@ function WorkspaceLibrary({
     }
 
     const point = editor.screenToPage(editor.getViewportScreenCenter());
-    createModule(editor, tool.type, point.x - 120, point.y - 75, tool.description);
+    createModule(
+      editor,
+      tool.type,
+      point.x - 120,
+      point.y - 75,
+      tool.description,
+    );
   };
 
   return (
-    <aside className="workspace-library" aria-label="Biblioteca de herramientas">
+    <aside
+      className="workspace-library"
+      aria-label="Biblioteca de herramientas"
+    >
       <div className="workspace-library-heading">
         <div>
           <span className="workspace-eyebrow">Espacio colaborativo</span>
@@ -953,7 +1155,11 @@ export default function GroupWorkspace() {
 
     mountedEditor.getCurrentPageShapes().forEach((shape) => {
       if (shape.meta?.colaboType === "event" && shape.meta.eventId) {
-        eventShapeIds.current.set(shape.meta.eventId, shape.id);
+        if (shape.type === "event-card") {
+          eventShapeIds.current.set(shape.meta.eventId, shape.id);
+        } else {
+          mountedEditor.deleteShape(shape.id);
+        }
       }
 
       if (shape.meta?.colaboType === "poll" && shape.meta.pollId) {
@@ -1091,15 +1297,15 @@ export default function GroupWorkspace() {
           ? `/polls/${pollEditor.id}`
           : `/groups/${groupId}/polls`,
         {
-        method: editingExistingPoll ? "PATCH" : "POST",
-        body: {
-          title: pollDraft.title,
-          description: pollDraft.description || null,
-          closes_at: pollDraft.closes_at || null,
-          options: pollDraft.options.filter(Boolean),
-          multiple_choices: pollDraft.multiple_choices,
-        },
-        token,
+          method: editingExistingPoll ? "PATCH" : "POST",
+          body: {
+            title: pollDraft.title,
+            description: pollDraft.description || null,
+            closes_at: pollDraft.closes_at || null,
+            options: pollDraft.options.filter(Boolean),
+            multiple_choices: pollDraft.multiple_choices,
+          },
+          token,
         },
       );
 
@@ -1136,33 +1342,36 @@ export default function GroupWorkspace() {
     }
   };
 
-  const votePoll = useCallback(async (pollId, optionId) => {
-    try {
-      const selectedPoll = polls.find((poll) => poll.id === pollId);
-      const selected = selectedPoll?.my_votes?.includes(optionId);
-      const method = selected ? "DELETE" : "POST";
+  const votePoll = useCallback(
+    async (pollId, optionId) => {
+      try {
+        const selectedPoll = polls.find((poll) => poll.id === pollId);
+        const selected = selectedPoll?.my_votes?.includes(optionId);
+        const method = selected ? "DELETE" : "POST";
 
-      const updated = await apiFetch(`/polls/${pollId}/votes`, {
-        method,
-        body: {
-          option_id: optionId,
-        },
-        token,
-      });
+        const updated = await apiFetch(`/polls/${pollId}/votes`, {
+          method,
+          body: {
+            option_id: optionId,
+          },
+          token,
+        });
 
-      setPolls((current) =>
-        current.map((poll) => (poll.id === updated.id ? updated : poll)),
-      );
-      setPollEditor(updated);
-      updatePollShape(
-        editorRef.current,
-        pollShapeIds.current.get(updated.id),
-        updated,
-      );
-    } catch (error) {
-      setPollError(error.message ?? "No pudimos registrar tu voto.");
-    }
-  }, [polls, token]);
+        setPolls((current) =>
+          current.map((poll) => (poll.id === updated.id ? updated : poll)),
+        );
+        setPollEditor(updated);
+        updatePollShape(
+          editorRef.current,
+          pollShapeIds.current.get(updated.id),
+          updated,
+        );
+      } catch (error) {
+        setPollError(error.message ?? "No pudimos registrar tu voto.");
+      }
+    },
+    [polls, token],
+  );
 
   const completePoll = async () => {
     if (!pollEditor?.id) return;
@@ -1210,6 +1419,20 @@ export default function GroupWorkspace() {
     };
   }, [polls, votePoll]);
 
+  const [eventViewer, setEventViewer] = useState(null);
+
+  useEffect(() => {
+    const handleEventOpen = ({ detail }) => {
+      const selected = events.find((event) => event.id === detail?.eventId);
+      if (!selected) return;
+      if (detail.mode === "edit") openEditEvent(selected);
+      else setEventViewer(selected);
+    };
+    window.addEventListener("colabo:event-open", handleEventOpen);
+    return () =>
+      window.removeEventListener("colabo:event-open", handleEventOpen);
+  }, [events]);
+
   const saveEvent = async (submitEvent) => {
     submitEvent.preventDefault();
     setEventSaving(true);
@@ -1220,7 +1443,12 @@ export default function GroupWorkspace() {
         group_id: Number(groupId),
         title: eventDraft.title,
         description: eventDraft.description || null,
-        starts_at: `${eventDraft.date} ${eventDraft.time}:00`,
+        starts_at: eventDraft.date
+          ? `${eventDraft.date} ${eventDraft.time || "20:00"}:00`
+          : null,
+        location_name: eventDraft.location_name || null,
+        location_address: eventDraft.location_address || null,
+        status: eventDraft.status,
       };
 
       const saved = eventEditor
@@ -1259,6 +1487,28 @@ export default function GroupWorkspace() {
       setEventError(error.message ?? "No pudimos guardar la juntada.");
     } finally {
       setEventSaving(false);
+    }
+  };
+
+  const updateAttendance = async (status) => {
+    if (!eventViewer?.id) return;
+    try {
+      const updated = await apiFetch(`/events/${eventViewer.id}/attendance`, {
+        method: "PATCH",
+        body: { status },
+        token,
+      });
+      setEvents((current) =>
+        current.map((item) => (item.id === updated.id ? updated : item)),
+      );
+      setEventViewer(updated);
+      updateEventShape(
+        editorRef.current,
+        eventShapeIds.current.get(updated.id),
+        updated,
+      );
+    } catch (error) {
+      setEventError(error.message ?? "No pudimos actualizar tu asistencia.");
     }
   };
 
@@ -1352,8 +1602,8 @@ export default function GroupWorkspace() {
           aria-label="Pizarra infinita"
         >
           <Tldraw
-            persistenceKey={`colabo-group-workspace-${groupId}-v3`}
-            shapeUtils={[PollCardShapeUtil]}
+            persistenceKey={`colabo-group-workspace-${groupId}-v4`}
+            shapeUtils={[PollCardShapeUtil, EventCardShapeUtil]}
             onMount={handleMount}
           />
 
@@ -1371,6 +1621,114 @@ export default function GroupWorkspace() {
               onClose={closeEventEditor}
               onSave={saveEvent}
             />
+          )}
+
+          {eventViewer && (
+            <aside
+              className="workspace-event-panel workspace-event-detail"
+              aria-label="Detalle de juntada"
+            >
+              <PanelHeader
+                eyebrow="Juntada"
+                title={eventViewer.title}
+                onClose={() => setEventViewer(null)}
+                closeLabel="Cerrar detalle"
+              />
+              <p className="workspace-event-intro">
+                {eventViewer.description ||
+                  "Todavía no hay una descripción para esta juntada."}
+              </p>
+              <div className="workspace-detail-grid">
+                <span>▣</span>
+                <div>
+                  <b>{formatEventDate(eventViewer.starts_at)}</b>
+                  <small>Fecha y horario</small>
+                </div>
+                <span>⌖</span>
+                <div>
+                  <b>{eventViewer.location_name || "Lugar por definir"}</b>
+                  <small>
+                    {eventViewer.location_address || "Sin dirección"}
+                  </small>
+                </div>
+              </div>
+              <div className="workspace-attendance-summary">
+                <b>
+                  {eventViewer.confirmed_count ??
+                    eventViewer.attendances?.filter(
+                      (attendance) => attendance.status === "confirmed",
+                    ).length ??
+                    0}{" "}
+                  de {eventViewer.attendances?.length ?? 0} confirmados
+                </b>
+                <span>Tu respuesta</span>
+              </div>
+              <div className="workspace-attendance-actions">
+                <button
+                  type="button"
+                  className={
+                    eventViewer.my_attendance === "confirmed" ? "is-active" : ""
+                  }
+                  onClick={() => updateAttendance("confirmed")}
+                >
+                  Voy
+                </button>
+                <button
+                  type="button"
+                  className={
+                    eventViewer.my_attendance === "pending" ? "is-active" : ""
+                  }
+                  onClick={() => updateAttendance("pending")}
+                >
+                  Pendiente
+                </button>
+                <button
+                  type="button"
+                  className={
+                    eventViewer.my_attendance === "declined" ? "is-active" : ""
+                  }
+                  onClick={() => updateAttendance("declined")}
+                >
+                  No voy
+                </button>
+              </div>
+              <div className="workspace-attendance-list">
+                {(eventViewer.attendances ?? []).map((attendance) => (
+                  <div key={attendance.user_id}>
+                    <span className="workspace-attendance-avatar">
+                      {attendance.user?.name?.charAt(0)?.toUpperCase()}
+                    </span>
+                    <b>{attendance.user?.name}</b>
+                    <small>
+                      {attendance.status === "confirmed"
+                        ? "Confirmado"
+                        : attendance.status === "declined"
+                          ? "No asiste"
+                          : "Pendiente"}
+                    </small>
+                  </div>
+                ))}
+              </div>
+              <div className="workspace-event-actions">
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={() => {
+                    setEventViewer(null);
+                    openEditEvent(eventViewer);
+                  }}
+                >
+                  Editar
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => setEventViewer(null)}
+                >
+                  Cerrar
+                </button>
+              </div>
+            </aside>
           )}
 
           {pollEditor !== undefined && (
