@@ -1,6 +1,14 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
-import { Tldraw, createShapeId, toRichText } from "tldraw";
+import {
+  BaseBoxShapeUtil,
+  HTMLContainer,
+  Rectangle2d,
+  T,
+  Tldraw,
+  createShapeId,
+  toRichText,
+} from "tldraw";
 import "tldraw/tldraw.css";
 import { useAuth } from "@/hooks/useAuth";
 import { apiFetch } from "@/services/api";
@@ -67,6 +75,129 @@ const EMPTY_POLL = {
   closes_at: "",
 };
 
+const POLL_OPTION_COLOR_COUNT = 5;
+
+const pollCardProps = {
+  w: T.number,
+  h: T.number,
+  pollId: T.number,
+  title: T.string,
+  totalVotes: T.number,
+  closed: T.boolean,
+  options: T.arrayOf(
+    T.object({
+      id: T.number,
+      label: T.string,
+      percentage: T.number,
+      votes: T.number,
+    }),
+  ),
+};
+
+class PollCardShapeUtil extends BaseBoxShapeUtil {
+  static type = "poll-card";
+  static props = pollCardProps;
+
+  getDefaultProps() {
+    return {
+      w: 360,
+      h: 260,
+      pollId: 0,
+      title: "Nueva encuesta",
+      totalVotes: 0,
+      closed: false,
+      options: [],
+    };
+  }
+
+  getGeometry(shape) {
+    return new Rectangle2d({
+      width: shape.props.w,
+      height: shape.props.h,
+      isFilled: true,
+    });
+  }
+
+  component(shape) {
+    const selectedOptionIds = shape.meta?.selectedOptionIds ?? [];
+    const voteFromCanvas = (event, optionId) => {
+      event.stopPropagation();
+      window.dispatchEvent(
+        new CustomEvent("colabo:poll-vote", {
+          detail: {
+            pollId: shape.props.pollId,
+            optionId,
+          },
+        }),
+      );
+    };
+
+    return (
+      <HTMLContainer className="colabo-poll-shape">
+        <div className="colabo-poll-shape__eyebrow">
+          RESULTADOS DE ENCUESTA
+        </div>
+        <h3 className="colabo-poll-shape__title">{shape.props.title}</h3>
+
+        <div className="colabo-poll-shape__options">
+          {shape.props.options.map((option, index) => (
+            <div
+              className={`colabo-poll-shape__option colabo-poll-shape__option--color-${
+                index % POLL_OPTION_COLOR_COUNT
+              }`}
+              key={option.id}
+            >
+              <button
+                type="button"
+                className="colabo-poll-shape__option-button"
+                onPointerDown={(event) => event.stopPropagation()}
+                onClick={(event) => voteFromCanvas(event, option.id)}
+                disabled={shape.props.closed}
+                aria-pressed={selectedOptionIds.includes(option.id)}
+                aria-label={`${
+                  selectedOptionIds.includes(option.id) ? "Quitar voto de" : "Votar por"
+                } ${option.label}`}
+              >
+                <span
+                  className={`colabo-poll-shape__checkbox${
+                    selectedOptionIds.includes(option.id)
+                      ? " colabo-poll-shape__checkbox--checked"
+                      : ""
+                  }`}
+                  aria-hidden="true"
+                >
+                  {selectedOptionIds.includes(option.id) ? "✓" : ""}
+                </span>
+                <div className="colabo-poll-shape__option-header">
+                  <strong>{option.label}</strong>
+                  <span>{option.percentage}%</span>
+                </div>
+                <div className="colabo-poll-shape__bar">
+                  <span style={{ width: `${option.percentage}%` }} />
+                </div>
+              </button>
+            </div>
+          ))}
+        </div>
+
+        <div className="colabo-poll-shape__footer">
+          <span>
+            {shape.props.totalVotes} voto
+            {shape.props.totalVotes === 1 ? "" : "s"}
+          </span>
+          <span>{shape.props.closed ? "Encuesta cerrada" : "Encuesta activa"}</span>
+        </div>
+      </HTMLContainer>
+    );
+  }
+
+  getIndicatorPath(shape) {
+    const path = new Path2D();
+    path.roundRect(0, 0, shape.props.w, shape.props.h, 20);
+    return path;
+  }
+}
+
 function getTool(type) {
   return TOOLS.find((tool) => tool.type === type) ?? TOOLS[0];
 }
@@ -95,25 +226,24 @@ function eventDraftFromEvent(event) {
   };
 }
 
+function pollDraftFromPoll(poll) {
+  return {
+    title: poll.title ?? "",
+    description: poll.description ?? "",
+    options: poll.options.map((option) => option.label),
+    closes_at: poll.closes_at
+      ? new Date(poll.closes_at).toISOString().slice(0, 16)
+      : "",
+    multiple_choices: Boolean(poll.multiple_choices),
+  };
+}
+
 function eventShapeText(event) {
   return [
     "JUNTADA",
     event.title,
     formatEventDate(event.starts_at),
     event.description || "Toca editar para agregar detalles",
-  ].join("\n");
-}
-
-function pollShapeText(poll) {
-  const options = poll.options
-    .map((option) => `${option.label} · ${option.percentage}%`)
-    .join("\n");
-
-  return [
-    "ENCUESTA",
-    poll.title,
-    options,
-    `${poll.total_votes} voto${poll.total_votes === 1 ? "" : "s"}`,
   ].join("\n");
 }
 
@@ -188,25 +318,27 @@ function createPollShape(editor, poll, position = {}) {
 
   editor.createShape({
     id: shapeId,
-    type: "geo",
+    type: "poll-card",
     x: position.x ?? 520,
     y: position.y ?? 90,
     props: {
-      geo: "rectangle",
-      w: 280,
-      h: 180,
-      color: "violet",
-      fill: "solid",
-      dash: "draw",
-      size: "m",
-      font: "sans",
-      align: "start",
-      verticalAlign: "start",
-      richText: toRichText(pollShapeText(poll)),
+      w: 360,
+      h: 260,
+      pollId: poll.id,
+      title: poll.title,
+      totalVotes: poll.total_votes,
+      closed: poll.closed,
+      options: poll.options.map((option) => ({
+        id: option.id,
+        label: option.label,
+        percentage: option.percentage,
+        votes: option.votes_count,
+      })),
     },
     meta: {
       colaboType: "poll",
       pollId: poll.id,
+      selectedOptionIds: poll.my_votes ?? [],
     },
   });
 
@@ -216,11 +348,30 @@ function createPollShape(editor, poll, position = {}) {
 function updatePollShape(editor, shapeId, poll) {
   if (!editor || !shapeId) return;
 
+  const currentShape = editor.getShape(shapeId);
+  const width = currentShape?.props?.w ?? 360;
+  const height = currentShape?.props?.h ?? 260;
+
   editor.updateShape({
     id: shapeId,
-    type: "geo",
+    type: "poll-card",
     props: {
-      richText: toRichText(pollShapeText(poll)),
+      w: width,
+      h: height,
+      pollId: poll.id,
+      title: poll.title,
+      totalVotes: poll.total_votes,
+      closed: poll.closed,
+      options: poll.options.map((option) => ({
+        id: option.id,
+        label: option.label,
+        percentage: option.percentage,
+        votes: option.votes_count,
+      })),
+    },
+    meta: {
+      ...currentShape?.meta,
+      selectedOptionIds: poll.my_votes ?? [],
     },
   });
 }
@@ -350,42 +501,56 @@ function EventEditorPanel({
   );
 }
 
-function PollOptionResult({ poll, option, onVote }) {
+function PollOptionResult({ poll, option, colorIndex, onVote }) {
   const hasVoted = poll.my_votes?.includes(option.id);
 
   return (
-    <div className="workspace-poll-option">
-      <div className="workspace-poll-option-row">
-        <strong>{option.label}</strong>
-        <span>
-          {option.votes_count} · {option.percentage}%
-        </span>
-      </div>
-
-      <div className="workspace-poll-bar">
-        <span style={{ width: `${option.percentage}%` }} />
-      </div>
-
+    <div
+      className={`workspace-poll-option workspace-poll-option--color-${
+        colorIndex % POLL_OPTION_COLOR_COUNT
+      }`}
+    >
       <button
         type="button"
-        className="btn btn-secondary workspace-poll-vote"
+        className={`workspace-poll-option-card${
+          hasVoted ? " workspace-poll-option-card--selected" : ""
+        }`}
         onClick={() => onVote(option.id)}
         disabled={poll.closed}
       >
-        {hasVoted ? "Quitar voto" : "Votar"}
+        <span
+          className="workspace-poll-option-fill"
+          style={{ width: `${option.percentage}%` }}
+        />
+        <span className="workspace-poll-option-percentage">
+          {option.percentage}%
+        </span>
+        <strong>{option.label}</strong>
       </button>
+
+      <span className="workspace-poll-option-votes">
+        {option.votes_count} voto{option.votes_count === 1 ? "" : "s"}
+        {hasVoted ? " · Tu elección" : ""}
+      </span>
     </div>
   );
 }
 
-function PollResultsPanel({ poll, onClose, onVote }) {
+function PollResultsPanel({
+  poll,
+  onClose,
+  onEdit,
+  onVote,
+  onComplete,
+  completing,
+}) {
   return (
     <aside
       className="workspace-event-panel workspace-poll-panel"
       aria-label="Resultados de encuesta"
     >
       <PanelHeader
-        eyebrow="Encuesta del grupo"
+        eyebrow="Resultados de encuesta"
         title={poll.title}
         onClose={onClose}
         closeLabel="Cerrar encuesta"
@@ -396,20 +561,37 @@ function PollResultsPanel({ poll, onClose, onVote }) {
       )}
 
       <div className="workspace-poll-options">
-        {poll.options.map((option) => (
+        {poll.options.map((option, index) => (
           <PollOptionResult
             key={option.id}
             poll={poll}
             option={option}
+            colorIndex={index}
             onVote={onVote}
           />
         ))}
       </div>
 
-      <p className="workspace-poll-total">
-        {poll.total_votes} voto{poll.total_votes === 1 ? "" : "s"}
-        {poll.closed ? " · Encuesta cerrada" : ""}
-      </p>
+      <div className="workspace-poll-footer">
+        <span>
+          {poll.total_votes} voto{poll.total_votes === 1 ? "" : "s"}
+        </span>
+        <span>{poll.closed ? "Encuesta cerrada" : "Votá una opción"}</span>
+      </div>
+
+      <div className="workspace-poll-actions">
+        <button type="button" className="btn btn-secondary" onClick={onEdit}>
+          Editar encuesta
+        </button>
+        <button
+          type="button"
+          className="btn workspace-poll-complete"
+          onClick={onComplete}
+          disabled={completing || poll.completed}
+        >
+          {completing ? "Completando…" : "Marcar como completada"}
+        </button>
+      </div>
     </aside>
   );
 }
@@ -438,6 +620,7 @@ function PollOptionInput({ value, index, canRemove, onChange, onRemove }) {
 }
 
 function NewPollPanel({
+  editing,
   draft,
   saving,
   error,
@@ -450,17 +633,19 @@ function NewPollPanel({
   return (
     <aside
       className="workspace-event-panel workspace-poll-panel"
-      aria-label="Nueva encuesta"
+      aria-label={editing ? "Editar encuesta" : "Nueva encuesta"}
     >
       <PanelHeader
         eyebrow="Módulo de grupo"
-        title="Nueva encuesta"
+        title={editing ? "Editar encuesta" : "Nueva encuesta"}
         onClose={onClose}
         closeLabel="Cerrar editor"
       />
 
       <p className="workspace-event-intro">
-        Tomen una decisión y dejen visibles las preferencias del grupo.
+        {editing
+          ? "Actualiza la pregunta, las opciones o las reglas de votación."
+          : "Tomen una decisión y dejen visibles las preferencias del grupo."}
       </p>
 
       <form className="workspace-event-form" onSubmit={onSave}>
@@ -542,7 +727,11 @@ function NewPollPanel({
             Cancelar
           </button>
           <button type="submit" className="btn btn-primary" disabled={saving}>
-            {saving ? "Guardando…" : "Crear encuesta"}
+            {saving
+              ? "Guardando…"
+              : editing
+                ? "Guardar cambios"
+                : "Crear encuesta"}
           </button>
         </div>
       </form>
@@ -550,12 +739,12 @@ function NewPollPanel({
   );
 }
 
-function PollPanel({ poll, ...props }) {
-  if (poll) {
+function PollPanel({ poll, editing, ...props }) {
+  if (poll && !editing) {
     return <PollResultsPanel poll={poll} {...props} />;
   }
 
-  return <NewPollPanel {...props} />;
+  return <NewPollPanel editing={editing} {...props} />;
 }
 
 function WorkspaceLibrary({
@@ -678,6 +867,11 @@ function WorkspaceLibrary({
           ))}
         </div>
       )}
+
+      <div className="workspace-library-footer">
+        <span className="workspace-live-dot" aria-hidden="true" />
+        <span>Canvas local listo para colaborar</span>
+      </div>
     </aside>
   );
 }
@@ -708,6 +902,8 @@ export default function GroupWorkspace() {
   });
   const [pollSaving, setPollSaving] = useState(false);
   const [pollError, setPollError] = useState("");
+  const [pollCompleting, setPollCompleting] = useState(false);
+  const [pollEditing, setPollEditing] = useState(false);
   const [stylePanelVisible, setStylePanelVisible] = useState(false);
 
   useEffect(() => {
@@ -794,6 +990,23 @@ export default function GroupWorkspace() {
             y: 90 + index * 210,
           }),
         );
+      } else {
+        const currentShapeId = pollShapeIds.current.get(poll.id);
+        const currentShape = editor.getShape(currentShapeId);
+
+        if (currentShape?.type !== "poll-card") {
+          const position = currentShape
+            ? { x: currentShape.x, y: currentShape.y }
+            : { x: 520, y: 90 + index * 210 };
+
+          editor.deleteShape(currentShapeId);
+          pollShapeIds.current.set(
+            poll.id,
+            createPollShape(editor, poll, position),
+          );
+        } else {
+          updatePollShape(editor, currentShapeId, poll);
+        }
       }
     });
   }, [editor, polls]);
@@ -826,6 +1039,7 @@ export default function GroupWorkspace() {
 
   const openNewPoll = () => {
     setPollError("");
+    setPollEditing(false);
     setPollDraft({
       ...EMPTY_POLL,
       multiple_choices: false,
@@ -835,7 +1049,16 @@ export default function GroupWorkspace() {
 
   const openPoll = (poll) => {
     setPollError("");
+    setPollEditing(false);
     setPollEditor(poll);
+  };
+
+  const editPoll = () => {
+    if (!pollEditor) return;
+
+    setPollError("");
+    setPollDraft(pollDraftFromPoll(pollEditor));
+    setPollEditing(true);
   };
 
   const updatePollDraft = (field, value, index) => {
@@ -862,8 +1085,13 @@ export default function GroupWorkspace() {
     setPollError("");
 
     try {
-      const saved = await apiFetch(`/groups/${groupId}/polls`, {
-        method: "POST",
+      const editingExistingPoll = pollEditing && pollEditor?.id;
+      const saved = await apiFetch(
+        editingExistingPoll
+          ? `/polls/${pollEditor.id}`
+          : `/groups/${groupId}/polls`,
+        {
+        method: editingExistingPoll ? "PATCH" : "POST",
         body: {
           title: pollDraft.title,
           description: pollDraft.description || null,
@@ -872,22 +1100,43 @@ export default function GroupWorkspace() {
           multiple_choices: pollDraft.multiple_choices,
         },
         token,
-      });
-
-      setPolls((current) => [...current, saved]);
-      pollShapeIds.current.set(
-        saved.id,
-        createPollShape(editorRef.current, saved),
+        },
       );
+
+      setPolls((current) =>
+        editingExistingPoll
+          ? current.map((poll) => (poll.id === saved.id ? saved : poll))
+          : [...current, saved],
+      );
+
+      if (editingExistingPoll) {
+        updatePollShape(
+          editorRef.current,
+          pollShapeIds.current.get(saved.id),
+          saved,
+        );
+      } else {
+        pollShapeIds.current.set(
+          saved.id,
+          createPollShape(editorRef.current, saved),
+        );
+      }
+
       setPollEditor(saved);
+      setPollEditing(false);
     } catch (error) {
-      setPollError(error.message ?? "No pudimos crear la encuesta.");
+      setPollError(
+        error.message ??
+          (pollEditing
+            ? "No pudimos actualizar la encuesta."
+            : "No pudimos crear la encuesta."),
+      );
     } finally {
       setPollSaving(false);
     }
   };
 
-  const votePoll = async (pollId, optionId) => {
+  const votePoll = useCallback(async (pollId, optionId) => {
     try {
       const selectedPoll = polls.find((poll) => poll.id === pollId);
       const selected = selectedPoll?.my_votes?.includes(optionId);
@@ -913,7 +1162,53 @@ export default function GroupWorkspace() {
     } catch (error) {
       setPollError(error.message ?? "No pudimos registrar tu voto.");
     }
+  }, [polls, token]);
+
+  const completePoll = async () => {
+    if (!pollEditor?.id) return;
+
+    setPollCompleting(true);
+    setPollError("");
+
+    try {
+      await apiFetch(`/polls/${pollEditor.id}/complete`, {
+        method: "PATCH",
+        token,
+      });
+
+      const shapeId = pollShapeIds.current.get(pollEditor.id);
+
+      if (shapeId) {
+        editorRef.current?.deleteShape(shapeId);
+        pollShapeIds.current.delete(pollEditor.id);
+      }
+
+      setPolls((current) =>
+        current.filter((poll) => poll.id !== pollEditor.id),
+      );
+      setPollEditor(undefined);
+    } catch (error) {
+      setPollError(error.message ?? "No pudimos completar la encuesta.");
+    } finally {
+      setPollCompleting(false);
+    }
   };
+
+  useEffect(() => {
+    const handleCanvasVote = (event) => {
+      const { pollId, optionId } = event.detail ?? {};
+
+      if (pollId && optionId) {
+        votePoll(pollId, optionId);
+      }
+    };
+
+    window.addEventListener("colabo:poll-vote", handleCanvasVote);
+
+    return () => {
+      window.removeEventListener("colabo:poll-vote", handleCanvasVote);
+    };
+  }, [polls, votePoll]);
 
   const saveEvent = async (submitEvent) => {
     submitEvent.preventDefault();
@@ -1058,6 +1353,7 @@ export default function GroupWorkspace() {
         >
           <Tldraw
             persistenceKey={`colabo-group-workspace-${groupId}-v3`}
+            shapeUtils={[PollCardShapeUtil]}
             onMount={handleMount}
           />
 
@@ -1080,8 +1376,10 @@ export default function GroupWorkspace() {
           {pollEditor !== undefined && (
             <PollPanel
               poll={pollEditor}
+              editing={pollEditing}
               draft={pollDraft}
               saving={pollSaving}
+              completing={pollCompleting}
               error={pollError}
               onChange={updatePollDraft}
               onAddOption={() =>
@@ -1100,7 +1398,9 @@ export default function GroupWorkspace() {
               }
               onClose={() => setPollEditor(undefined)}
               onSave={savePoll}
+              onEdit={editPoll}
               onVote={(optionId) => votePoll(pollEditor.id, optionId)}
+              onComplete={completePoll}
             />
           )}
         </section>
