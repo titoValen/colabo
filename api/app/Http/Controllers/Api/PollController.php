@@ -65,6 +65,61 @@ class PollController extends Controller
         return response()->json($this->present($poll->load(['options' => fn ($query) => $query->withCount('votes')]), $request->user()));
     }
 
+    public function update(Request $request, Poll $poll)
+    {
+        $this->ensurePollMember($request->user(), $poll);
+
+        if ($poll->completed_at !== null) {
+            return response()->json(['message' => 'No se puede editar una encuesta completada.'], 422);
+        }
+
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string'],
+            'closes_at' => ['nullable', 'date'],
+            'multiple_choices' => ['sometimes', 'boolean'],
+            'options' => ['required', 'array', 'min:2', 'max:10'],
+            'options.*' => ['required', 'string', 'max:255', 'distinct'],
+        ]);
+
+        DB::transaction(function () use ($poll, $validated) {
+            $poll->update([
+                'title' => $validated['title'],
+                'description' => $validated['description'] ?? null,
+                'closes_at' => $validated['closes_at'] ?? null,
+                'multiple_choices' => $validated['multiple_choices'] ?? false,
+            ]);
+
+            $options = $poll->options()->withCount('votes')->get()->values();
+            $labels = $validated['options'];
+
+            foreach ($labels as $position => $label) {
+                if (isset($options[$position])) {
+                    $options[$position]->update([
+                        'label' => $label,
+                        'position' => $position,
+                    ]);
+                    continue;
+                }
+
+                $poll->options()->create([
+                    'label' => $label,
+                    'position' => $position,
+                ]);
+            }
+
+            foreach ($options->slice(count($labels)) as $option) {
+                if ($option->votes_count > 0) {
+                    abort(422, 'No se puede quitar una opción que ya tiene votos.');
+                }
+
+                $option->delete();
+            }
+        });
+
+        return response()->json($this->present($poll->fresh(['options']), $request->user()));
+    }
+
     public function vote(Request $request, Poll $poll)
     {
         $this->ensurePollMember($request->user(), $poll);

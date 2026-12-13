@@ -33,6 +33,7 @@ Route::middleware('auth:sanctum')->group(function () {
   Route::get('/groups/{group}/polls', [PollController::class, 'index']);
   Route::post('/groups/{group}/polls', [PollController::class, 'store']);
   Route::get('/polls/{poll}', [PollController::class, 'show']);
+  Route::patch('/polls/{poll}', [PollController::class, 'update']);
   Route::post('/polls/{poll}/votes', [PollController::class, 'vote']);
   Route::delete('/polls/{poll}/votes', [PollController::class, 'removeVote']);
   Route::patch('/polls/{poll}/complete', [PollController::class, 'complete']);
