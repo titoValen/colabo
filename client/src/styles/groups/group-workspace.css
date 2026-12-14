@@ -1,6 +1,7 @@
 /* ==========================================================================
    Estructura general del workspace
    ========================================================================== */
+
 .group-workspace {
   display: flex;
   flex-direction: column;
@@ -345,6 +346,200 @@
   display: none !important;
 }
 
+/* ==========================================================================
+   Tarjeta personalizada de encuesta dentro del canvas
+   ========================================================================== */
+
+.colabo-poll-shape {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 1.1rem 1.25rem;
+  overflow: hidden;
+  border: 2px solid color-mix(in srgb, var(--color-orange) 72%, #fff);
+  border-radius: 1.35rem;
+  background: linear-gradient(145deg, #fff 0%, #fff9f1 100%);
+  color: var(--color-blue);
+  font-family: var(--font-body, sans-serif);
+  pointer-events: auto;
+  user-select: none;
+}
+
+.colabo-poll-shape__eyebrow {
+  color: var(--color-orange);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.colabo-poll-shape__title {
+  margin: 0.35rem 0 1rem;
+  overflow: hidden;
+  color: var(--color-blue);
+  font-family: var(--font-title, sans-serif);
+  font-size: 1.15rem;
+  line-height: 1.18;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.colabo-poll-shape__options {
+  display: grid;
+  gap: 0.7rem;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.colabo-poll-shape__option {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.colabo-poll-shape__option-button {
+  display: grid;
+  grid-template-columns: 1.1rem minmax(0, 1fr);
+  gap: 0.3rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.colabo-poll-shape__checkbox {
+  display: grid;
+  width: 1.05rem;
+  height: 1.05rem;
+  place-items: center;
+  align-self: center;
+  border: 2px solid color-mix(in srgb, var(--color-blue) 42%, #fff);
+  border-radius: 0.3rem;
+  background: #fff;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 900;
+  line-height: 1;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.colabo-poll-shape__checkbox--checked {
+  border-color: var(--color-orange);
+  background: var(--color-orange);
+}
+
+.colabo-poll-shape__option-button:hover:not(:disabled) {
+  opacity: 0.78;
+}
+
+.colabo-poll-shape__option-button:focus-visible {
+  border-radius: 0.5rem;
+  outline: 2px solid var(--color-orange);
+  outline-offset: 0.25rem;
+}
+
+.colabo-poll-shape__option-button:disabled {
+  cursor: default;
+}
+
+.colabo-poll-shape__option-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+}
+
+.colabo-poll-shape__option-header strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.colabo-poll-shape__option-header span {
+  color: var(--color-orange);
+  font-weight: 800;
+}
+
+.colabo-poll-shape__bar {
+  grid-column: 2;
+  width: 100%;
+  min-width: 0;
+  height: 0.55rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-blue) 30%, #fff);
+  border-radius: 999px;
+  background: #f3f5f5;
+  grid-column: 2;
+  width: 100%;
+  min-width: 0;
+}
+
+.colabo-poll-shape__bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-orange);
+}
+
+.colabo-poll-shape__option:nth-child(2n) .colabo-poll-shape__bar span {
+  background: var(--color-sky-blue);
+}
+
+.colabo-poll-shape__option:nth-child(3n) .colabo-poll-shape__bar span {
+  background: var(--color-fur);
+}
+
+.colabo-poll-shape__option:nth-child(4n) .colabo-poll-shape__bar span {
+  background: var(--color-blue);
+}
+
+.colabo-poll-shape__option:nth-child(5n) .colabo-poll-shape__bar span {
+  background: rgb(125, 22, 189);
+}
+
+.colabo-poll-shape__option--color-0 .colabo-poll-shape__bar span {
+  background: var(--color-orange);
+}
+
+.colabo-poll-shape__option--color-1 .colabo-poll-shape__bar span {
+  background: var(--color-sky-blue);
+}
+
+.colabo-poll-shape__option--color-2 .colabo-poll-shape__bar span {
+  background: var(--color-fur);
+}
+
+.colabo-poll-shape__option--color-3 .colabo-poll-shape__bar span {
+  background: var(--color-blue);
+}
+
+.colabo-poll-shape__option--color-4 .colabo-poll-shape__bar span {
+  background: rgb(125, 22, 189);
+}
+
+.colabo-poll-shape__footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgb(36 59 83 / 0.1);
+  color: var(--color-dark-gray);
+  font-size: 0.68rem;
+}
+
+.colabo-poll-shape__footer span:last-child {
+  color: var(--color-blue);
+  font-weight: 700;
+}
+
 .workspace-canvas-hint {
   position: absolute;
   z-index: 2;
@@ -496,6 +691,7 @@
   color: var(--color-black);
   font: inherit;
   font-size: 0.85rem;
+  font-family: var(--font-body);
 }
 
 .workspace-event-form textarea {
@@ -558,7 +754,7 @@
 }
 
 .workspace-event-actions .btn {
-  border-radius: 999px;
+  width: 100%;
   font-size: 0.8rem;
 }
 
@@ -578,6 +774,7 @@
 .workspace-poll-total {
   color: var(--color-dark-gray);
   font-size: 0.72rem;
+  font-family: var(--font-body);
 }
 
 .workspace-poll-input {
@@ -633,6 +830,193 @@
 .workspace-poll-option {
   display: grid;
   gap: 0.35rem;
+}
+
+.workspace-poll-panel {
+  padding: 1.35rem;
+  border-color: color-mix(in srgb, var(--color-orange) 18%, #fff);
+  background: linear-gradient(145deg, #fff 0%, #fffaf5 100%);
+}
+
+.workspace-poll-panel .workspace-event-panel-heading h2 {
+  max-width: 18rem;
+  margin-top: 0.35rem;
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  line-height: 1.15;
+}
+
+.workspace-poll-panel .workspace-eyebrow {
+  color: var(--color-blue);
+  letter-spacing: 0.12em;
+}
+
+.workspace-poll-panel .workspace-event-intro {
+  margin-top: 0.85rem;
+}
+
+.workspace-poll-option-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 3.1rem;
+  width: 100%;
+  overflow: hidden;
+  padding: 0.35rem 1rem;
+  border: 2px solid color-mix(in srgb, var(--color-blue) 42%, #fff);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.65);
+  color: var(--color-blue);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.workspace-poll-option-card:hover:not(:disabled),
+.workspace-poll-option-card:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgb(36 59 83 / 0.1);
+  outline: none;
+}
+
+.workspace-poll-option-card:disabled {
+  cursor: default;
+}
+
+.workspace-poll-option-card--selected {
+  border-color: var(--color-blue);
+}
+
+.workspace-poll-option-fill {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--color-orange) 34%, #fff);
+  transition: width 0.35s ease;
+}
+
+
+
+.workspace-poll-option--color-0 .workspace-poll-option-fill {
+  background: var(--color-orange);
+}
+
+.workspace-poll-option--color-1 .workspace-poll-option-fill {
+  background: var(--color-sky-blue);
+}
+
+.workspace-poll-option--color-2 .workspace-poll-option-fill {
+  background: var(--color-fur);
+}
+
+.workspace-poll-option--color-3 .workspace-poll-option-fill {
+  background: #8daaca;
+}
+
+.workspace-poll-option--color-4 .workspace-poll-option-fill {
+  background: rgb(125, 22, 189);
+}
+
+.workspace-poll-option-percentage,
+.workspace-poll-option-card strong {
+  position: relative;
+  z-index: 1;
+}
+
+.workspace-poll-option-percentage {
+  min-width: 3.2rem;
+  color: var(--color-blue);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.workspace-poll-option-card strong {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.86rem;
+  text-align: center;
+}
+
+.workspace-poll-option-votes {
+  padding-left: 0.85rem;
+  color: var(--color-dark-gray);
+  font-size: 0.68rem;
+}
+
+.workspace-poll-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.4rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgb(36 59 83 / 0.1);
+  color: var(--color-dark-gray);
+  font-size: 0.7rem;
+}
+
+.workspace-poll-footer span:last-child {
+  color: var(--color-blue);
+  font-weight: 700;
+}
+
+.workspace-poll-complete {
+  width: 100%;
+  margin-top: 0.9rem;
+  padding: 0.65rem 0.8rem;
+  background: var(--color-fur);
+  color: var(--color-white);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.workspace-poll-actions {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+}
+
+.workspace-poll-actions .btn {
+  font-size: 0.8rem;
+}
+
+.workspace-poll-actions .workspace-poll-complete {
+  margin-top: 0;
+}
+
+.workspace-poll-edit {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  background: var(--color-sky-blue);
+  color: var(--color-white);
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 800;
+  font-family: var(--font-body);
+}
+
+.workspace-poll-edit:hover,
+.workspace-poll-edit:focus-visible {
+  background: var(--color-blue);
+}
+
+.workspace-poll-complete:hover:not(:disabled),
+.workspace-poll-complete:focus-visible {
+  background: var(--color-orange);
+}
+
+.workspace-poll-complete:disabled {
+  cursor: default;
+  opacity: 0.65;
 }
 
 .workspace-poll-option-row {
