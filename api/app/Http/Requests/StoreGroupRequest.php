@@ -56,7 +56,25 @@ class StoreGroupRequest extends FormRequest
             // Etapa 1: identidad
             'name' => ['required', 'string', 'max:80'],
             'description' => ['nullable', 'string', 'max:500'],
-            'category' => ['required', 'string', Rule::in(self::CATEGORIES)],
+            'category' => [
+                'required',
+                'string',
+                'max:255',
+                function (string $attribute, mixed $value, Closure $fail) {
+                    if (! is_string($value)) {
+                        return;
+                    }
+
+                    $categories = explode(', ', $value);
+
+                    if (
+                        count($categories) !== count(array_unique($categories))
+                        || array_diff($categories, self::CATEGORIES)
+                    ) {
+                        $fail('Selecciona una o más categorías válidas.');
+                    }
+                },
+            ],
             'color' => ['required', 'string', 'regex:/^#[0-9a-fA-F]{6}$/'],
             'avatar_preset' => ['required', 'string', Rule::in(self::AVATAR_PRESETS)],
 

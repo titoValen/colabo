@@ -49,7 +49,7 @@ export default function ReviewStep({ form, user, memberLabel, onEdit, headingRef
           <GroupPreview
             name={identity.name.trim()}
             description={identity.description.trim()}
-            category={identity.category}
+            category={identity.category.join(", ")}
             color={identity.color}
             preset={identity.avatarPreset}
             avatarUrl={identity.avatar.preview}

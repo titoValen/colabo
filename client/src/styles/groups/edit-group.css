@@ -44,7 +44,7 @@
   gap: 1rem;
 }
 
-.edit-group-fields label,
+.edit-group-fields > label,
 .edit-group-select {
   display: grid;
   gap: 0.5rem;
@@ -52,7 +52,7 @@
   font-weight: 700;
 }
 
-.edit-group-fields label:nth-child(2) {
+.edit-group-fields > label:nth-child(2) {
   grid-column: 1 / -1;
 }
 
@@ -216,7 +216,7 @@
     grid-template-columns: 1fr;
   }
 
-  .edit-group-fields label:nth-child(2) {
+  .edit-group-fields > label:nth-child(2) {
     grid-column: auto;
   }
 

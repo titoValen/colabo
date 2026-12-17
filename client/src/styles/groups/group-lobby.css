@@ -19,11 +19,6 @@
   color: var(--color-dark-gray);
 }
 
-.groups-header .btn,
-.groups-empty .btn,
-.lobby-error .btn {
-  border-radius: 999px;
-}
 
 .group-grid {
   display: grid;
@@ -144,7 +139,6 @@
 }
 
 .lobby-hero-actions .btn {
-  border-radius: 999px;
   white-space: nowrap;
 }
 
