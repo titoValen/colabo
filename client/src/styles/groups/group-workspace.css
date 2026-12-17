@@ -10,6 +10,7 @@
   overflow: hidden;
   background: #eef5f5;
   color: var(--color-black);
+  font-family: var(--font-body);
 }
 
 .workspace-topbar {
@@ -278,6 +279,11 @@
 .workspace-tool-icon--blue {
   background: #dcecf4;
   color: #287ca3;
+}
+
+.workspace-tool-icon--blue_dark {
+  
+  background-color: #243b53;
 }
 
 .workspace-tool-icon--violet {
@@ -562,6 +568,7 @@
   gap: 0.75rem;
   padding: 1.5rem;
   background: #eef5f5;
+  font-family: var(--font-body);
 }
 
 .workspace-error h1 {
@@ -682,6 +689,7 @@
 }
 
 .workspace-event-form input,
+.workspace-event-form select,
 .workspace-event-form textarea {
   width: 100%;
   padding: 0.65rem 0.75rem;
@@ -699,6 +707,7 @@
 }
 
 .workspace-event-form input:focus,
+.workspace-event-form select:focus,
 .workspace-event-form textarea:focus {
   border-color: var(--color-orange);
   outline: 2px solid color-mix(in srgb, var(--color-orange) 24%, transparent);
@@ -1235,6 +1244,7 @@
   padding: 0.9rem 0;
   border-top: 1px solid #e4e7eb;
   border-bottom: 1px solid #e4e7eb;
+  font-family: var(--font-body);
 }
 .workspace-detail-grid span {
   color: var(--color-orange);
@@ -1279,6 +1289,7 @@
   cursor: pointer;
   font: inherit;
   font-size: 0.7rem;
+  font-family: var(--font-body);
 }
 .workspace-attendance-actions button.is-active {
   border-color: var(--color-orange);

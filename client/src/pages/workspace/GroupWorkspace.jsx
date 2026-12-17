@@ -15,6 +15,11 @@ import { apiFetch } from "@/services/api";
 import Loading from "@components/shared/Loading";
 import ArrowBackIcon from "@/assets/icons/arrowBackRounded.svg";
 import "@/styles/groups/group-workspace.css";
+import GetTogether from "@/assets/icons/get_together.svg";
+import Tasks from "@/assets/icons/tasks-sidebar.svg";
+import Poll from "@/assets/icons/poll.svg";
+import Agreement from "@/assets/icons/agreements_workspace.svg";
+import Calendar from "@/assets/icons/calendar_workspace.svg";
 
 const TOOLS = [
   {
@@ -22,42 +27,35 @@ const TOOLS = [
     label: "Juntada",
     description: "Fecha, lugar y asistentes",
     color: "red",
-    icon: "●",
+    icon: <img src={GetTogether} alt="" />,
   },
   {
     type: "task",
     label: "Tareas",
     description: "Responsabilidades y vencimientos",
     color: "blue",
-    icon: "✓",
+    icon: <img src={Tasks} alt="" />,
   },
   {
     type: "poll",
     label: "Encuesta",
     description: "Decisiones del grupo",
     color: "violet",
-    icon: "?",
+    icon: <img src={Poll} alt="" />,
   },
   {
     type: "agreement",
     label: "Acuerdo",
     description: "Reglas y compromisos",
-    color: "orange",
-    icon: "◆",
+    color: "blue_dark",
+    icon: <img src={Agreement} alt="" />,
   },
   {
     type: "calendar",
     label: "Calendario",
     description: "Fechas importantes",
     color: "green",
-    icon: "□",
-  },
-  {
-    type: "note",
-    label: "Nota",
-    description: "Ideas y recordatorios",
-    color: "yellow",
-    icon: "–",
+    icon: <img src={Calendar} alt="" />,
   },
 ];
 
@@ -263,7 +261,7 @@ class EventCardShapeUtil extends BaseBoxShapeUtil {
       <HTMLContainer className="colabo-event-shape">
         <div className="colabo-event-shape__topline">
           <span className="colabo-event-shape__calendar" aria-hidden="true">
-            ▣
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em"><path fill="currentColor" d="M7.175 10.825Q6 9.65 6 8t1.175-2.825T10 4t2.825 1.175T14 8t-1.175 2.825T10 12t-2.825-1.175M4 20q-.825 0-1.412-.587T2 18v-.8q0-.825.425-1.55t1.175-1.1q1.275-.65 2.875-1.1T10 13h.663q.312 0 .637.05q.5.05.65.525t-.2.825l-.425.425q-.775.775-.875 1.825t.475 1.925q.3.475.087.95T10.3 20zm11.55-2.4l4.35-4.35q.275-.275.7-.275t.7.275t.275.7t-.275.7l-5.05 5.05q-.3.3-.7.3t-.7-.3l-2.05-2.05q-.275-.275-.275-.7t.275-.7t.7-.275t.7.275z"/></svg>
           </span>
           <strong>Juntada</strong>
           <span
@@ -288,14 +286,18 @@ class EventCardShapeUtil extends BaseBoxShapeUtil {
         <div className="colabo-event-shape__rule" />
         <div className="colabo-event-shape__facts">
           <div>
-            <span className="colabo-event-shape__fact-icon">◫</span>
+            <span className="colabo-event-shape__fact-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em"><path fill="currentColor" d="M5 22q-.825 0-1.412-.587T3 20V6q0-.825.588-1.412T5 4h1V2h2v2h8V2h2v2h1q.825 0 1.413.588T21 6v4.675q0 .425-.288.713t-.712.287t-.712-.288t-.288-.712V10H5v10h5.8q.425 0 .713.288T11.8 21t-.288.713T10.8 22zm9.463-.462Q13 20.075 13 18t1.463-3.537T18 13t3.538 1.463T23 18t-1.463 3.538T18 23t-3.537-1.463m5.212-1.162l.7-.7L18.5 17.8V15h-1v3.2z"/></svg>
+            </span>
             <span>
               <b>{shape.props.startsAt || "Fecha por definir"}</b>
               <small>Horario del encuentro</small>
             </span>
           </div>
           <div>
-            <span className="colabo-event-shape__fact-icon">⌖</span>
+            <span className="colabo-event-shape__fact-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em"><path fill="currentColor" d="M13.413 11.413Q14 10.825 14 10t-.587-1.412T12 8t-1.412.588T10 10t.588 1.413T12 12t1.413-.587M12 22q-4.025-3.425-6.012-6.362T4 10.2q0-3.75 2.413-5.975T12 2t5.588 2.225T20 10.2q0 2.5-1.987 5.438T12 22"/></svg>
+            </span>
             <span>
               <b>{shape.props.location || "Lugar por definir"}</b>
               <small>Ubicación</small>
@@ -304,7 +306,9 @@ class EventCardShapeUtil extends BaseBoxShapeUtil {
         </div>
         <div className="colabo-event-shape__rule" />
         <div className="colabo-event-shape__people">
-          <span className="colabo-event-shape__fact-icon">♧</span>
+          <span className="colabo-event-shape__fact-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1.3em" height="1.3em"><path fill="currentColor" d="M7.175 10.825Q6 9.65 6 8t1.175-2.825T10 4t2.825 1.175T14 8t-1.175 2.825T10 12t-2.825-1.175M4 20q-.825 0-1.412-.587T2 18v-.8q0-.825.425-1.55t1.175-1.1q1.275-.65 2.875-1.1T10 13h.663q.312 0 .637.05q.5.05.65.525t-.2.825l-.425.425q-.775.775-.875 1.825t.475 1.925q.3.475.087.95T10.3 20zm11.55-2.4l4.35-4.35q.275-.275.7-.275t.7.275t.275.7t-.275.7l-5.05 5.05q-.3.3-.7.3t-.7-.3l-2.05-2.05q-.275-.275-.275-.7t.275-.7t.7-.275t.7.275z"/></svg>
+          </span>
           <b>
             {shape.props.confirmed} de {shape.props.total || 0} integrantes
           </b>
@@ -1639,12 +1643,15 @@ export default function GroupWorkspace() {
                   "Todavía no hay una descripción para esta juntada."}
               </p>
               <div className="workspace-detail-grid">
-                <span>▣</span>
+                <span>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em"><path fill="currentColor" d="M5 22q-.825 0-1.412-.587T3 20V6q0-.825.588-1.412T5 4h1V2h2v2h8V2h2v2h1q.825 0 1.413.588T21 6v4.675q0 .425-.288.713t-.712.287t-.712-.288t-.288-.712V10H5v10h5.8q.425 0 .713.288T11.8 21t-.288.713T10.8 22zm9.463-.462Q13 20.075 13 18t1.463-3.537T18 13t3.538 1.463T23 18t-1.463 3.538T18 23t-3.537-1.463m5.212-1.162l.7-.7L18.5 17.8V15h-1v3.2z"/></svg></span>
                 <div>
                   <b>{formatEventDate(eventViewer.starts_at)}</b>
                   <small>Fecha y horario</small>
                 </div>
-                <span>⌖</span>
+                <span>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em"><path fill="currentColor" d="M13.413 11.413Q14 10.825 14 10t-.587-1.412T12 8t-1.412.588T10 10t.588 1.413T12 12t1.413-.587M12 22q-4.025-3.425-6.012-6.362T4 10.2q0-3.75 2.413-5.975T12 2t5.588 2.225T20 10.2q0 2.5-1.987 5.438T12 22"/></svg>
+                </span>
                 <div>
                   <b>{eventViewer.location_name || "Lugar por definir"}</b>
                   <small>
