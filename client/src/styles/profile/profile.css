@@ -41,12 +41,14 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1.5rem;
+  justify-content: space-between;
   margin-bottom: 1.5rem;
 }
 
-.profile-summary-info {
-  flex: 1 1 200px;
+.profile-summary-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
 }
 
 .profile-summary-name {
@@ -69,8 +71,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 1.5rem;
-  margin-left: auto;
-  list-style: none;
 }
 
 .profile-stat {
@@ -95,7 +95,7 @@
 
 .profile-stat span {
   color: var(--color-dark-gray);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
 }
 
 .profile-summary-error {
@@ -318,7 +318,7 @@
 
 .profile-nav-row span {
   color: var(--color-dark-gray);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
 }
 
 .profile-nav-row[aria-disabled="true"] {
@@ -398,7 +398,7 @@
 .profile-customization-hint {
   margin-top: 0.25rem;
   color: var(--color-dark-gray);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
 }
 
 .profile-color-options {
@@ -500,16 +500,36 @@
   .profile-grid {
     grid-template-columns: 1fr;
   }
+}
+
+@media (max-width: 695px) {
+  .profile-summary {
+    flex-direction: column;
+    align-items: start;
+    gap: 1.5rem;
+  }
 
   .profile-stats {
-    margin-left: 0;
     width: 100%;
-    justify-content: space-between;
+    justify-content: space-around;
   }
 }
 
 @media (max-width: 480px) {
   .profile-info-row {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 475px) {
+  .profile-stats {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .profile-stat {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
   }
 }
