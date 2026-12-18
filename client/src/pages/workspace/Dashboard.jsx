@@ -4,7 +4,6 @@ import { apiFetch } from "@/services/api";
 import { fetchDashboardSummary } from "@/services/dashboard";
 import AppLayout from "@components/layout/AppLayout";
 import DashboardGroups from "@components/dashboard/DashboardGroups";
-import DashboardNotificationButton from "@components/dashboard/DashboardNotificationButton";
 import DashboardSearchBar from "@components/dashboard/DashboardSearchBar";
 import DashboardUserMenu from "@components/dashboard/DashboardUserMenu";
 import DashboardNewGroup from "@components/dashboard/DashboardNewGroup";
@@ -127,7 +126,6 @@ export default function Dashboard() {
 
         <div className="dashboard-header-actions">
           <DashboardSearchBar />
-          <DashboardNotificationButton />
           <DashboardUserMenu />
         </div>
       </header>

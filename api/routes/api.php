@@ -5,11 +5,9 @@ use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\EventController;
 use App\Http\Controllers\Api\GroupController;
 use App\Http\Controllers\Api\MessageController;
-use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\OnboardingController;
 use App\Http\Controllers\Api\PollController;
 use App\Http\Controllers\Api\PresenceController;
-use App\Http\Controllers\Api\PushSubscriptionController;
 use App\Http\Controllers\Api\PasswordController;
 use App\Http\Controllers\Api\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -42,13 +40,7 @@ Route::middleware('auth:sanctum')->group(function () {
   Route::post('/groups/{group}/images', [GroupController::class, 'storeImages']);
 
   Route::post('/messages', [MessageController::class, 'store']);
-  Route::get('/notifications', [NotificationController::class, 'index']);
-  Route::patch('/notifications/{notification}/read', [NotificationController::class, 'markAsRead']);
-  Route::post('/notifications/read-all', [NotificationController::class, 'markAllAsRead']);
   Route::post('/presence/heartbeat', [PresenceController::class, 'heartbeat']);
-
-  Route::post('/push-subscriptions', [PushSubscriptionController::class, 'store']);
-  Route::delete('/push-subscriptions', [PushSubscriptionController::class, 'destroy']);
 
   Route::get('/dashboard/summary', [DashboardController::class, 'summary']);
   Route::get('/dashboard/search', [DashboardController::class, 'search']);
