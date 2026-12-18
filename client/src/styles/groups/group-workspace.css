@@ -10,6 +10,7 @@
   overflow: hidden;
   background: #eef5f5;
   color: var(--color-black);
+  font-family: var(--font-body);
 }
 
 .workspace-topbar {
@@ -280,6 +281,11 @@
   color: #287ca3;
 }
 
+.workspace-tool-icon--blue_dark {
+  
+  background-color: #243b53;
+}
+
 .workspace-tool-icon--violet {
   background: #ebe4f7;
   color: #7654a6;
@@ -356,31 +362,63 @@
   flex-direction: column;
   width: 100%;
   height: 100%;
-  padding: 1.1rem 1.25rem;
+  padding: 1.15rem 1.3rem;
   overflow: hidden;
-  border: 2px solid color-mix(in srgb, var(--color-orange) 72%, #fff);
+  border: 1px solid #d9dde2;
   border-radius: 1.35rem;
-  background: linear-gradient(145deg, #fff 0%, #fff9f1 100%);
-  color: var(--color-blue);
+  background: #fff;
+  color: #172033;
   font-family: var(--font-body, sans-serif);
+  box-shadow: 0 10px 24px rgb(36 59 83 / 0.12);
   pointer-events: auto;
   user-select: none;
 }
 
-.colabo-poll-shape__eyebrow {
-  color: var(--color-orange);
-  font-size: 0.65rem;
+.colabo-poll-shape__topline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.2rem;
+  color: #172033;
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+
+.colabo-poll-shape__icon {
+  display: grid;
+  width: 2.2rem;
+  height: 2.2rem;
+  place-items: center;
+  border-radius: 0.7rem;
+  background: #ebe4f7;
+}
+
+.colabo-poll-shape__icon img {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.colabo-poll-shape__status {
+  margin-left: auto;
+  padding: 0.28rem 0.6rem;
+  border-radius: 999px;
+  background: #e6f4eb;
+  color: #367352;
+  font-size: 0.68rem;
   font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+}
+
+.colabo-poll-shape__status--closed {
+  background: #eef0f3;
+  color: #596575;
 }
 
 .colabo-poll-shape__title {
-  margin: 0.35rem 0 1rem;
+  margin: 0.8rem 0 0.7rem;
   overflow: hidden;
-  color: var(--color-blue);
+  color: #172033;
   font-family: var(--font-title, sans-serif);
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   line-height: 1.18;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -388,7 +426,7 @@
 
 .colabo-poll-shape__options {
   display: grid;
-  gap: 0.7rem;
+  gap: 0.55rem;
   min-height: 0;
   overflow: hidden;
 }
@@ -406,7 +444,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: inherit;
+  color: #344152;
   cursor: pointer;
   font: inherit;
   text-align: left;
@@ -418,7 +456,7 @@
   height: 1.05rem;
   place-items: center;
   align-self: center;
-  border: 2px solid color-mix(in srgb, var(--color-blue) 42%, #fff);
+  border: 2px solid #c8b7e5;
   border-radius: 0.3rem;
   background: #fff;
   color: #fff;
@@ -431,17 +469,17 @@
 }
 
 .colabo-poll-shape__checkbox--checked {
-  border-color: var(--color-orange);
-  background: var(--color-orange);
+  border-color: #7c3aed;
+  background: #7c3aed;
 }
 
 .colabo-poll-shape__option-button:hover:not(:disabled) {
-  opacity: 0.78;
+  opacity: 0.82;
 }
 
 .colabo-poll-shape__option-button:focus-visible {
   border-radius: 0.5rem;
-  outline: 2px solid var(--color-orange);
+  outline: 2px solid #7c3aed;
   outline-offset: 0.25rem;
 }
 
@@ -463,7 +501,7 @@
 }
 
 .colabo-poll-shape__option-header span {
-  color: var(--color-orange);
+  color: #7c3aed;
   font-weight: 800;
 }
 
@@ -471,72 +509,60 @@
   grid-column: 2;
   width: 100%;
   min-width: 0;
-  height: 0.55rem;
+  height: 0.45rem;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--color-blue) 30%, #fff);
+  border: 1px solid #e4dcef;
   border-radius: 999px;
-  background: #f3f5f5;
-  grid-column: 2;
-  width: 100%;
-  min-width: 0;
+  background: #f7f5fa;
 }
 
 .colabo-poll-shape__bar span {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--color-orange);
-}
-
-.colabo-poll-shape__option:nth-child(2n) .colabo-poll-shape__bar span {
-  background: var(--color-sky-blue);
-}
-
-.colabo-poll-shape__option:nth-child(3n) .colabo-poll-shape__bar span {
-  background: var(--color-fur);
-}
-
-.colabo-poll-shape__option:nth-child(4n) .colabo-poll-shape__bar span {
-  background: var(--color-blue);
-}
-
-.colabo-poll-shape__option:nth-child(5n) .colabo-poll-shape__bar span {
-  background: rgb(125, 22, 189);
+  background: #7c3aed;
 }
 
 .colabo-poll-shape__option--color-0 .colabo-poll-shape__bar span {
-  background: var(--color-orange);
+  background: #7c3aed;
 }
 
 .colabo-poll-shape__option--color-1 .colabo-poll-shape__bar span {
-  background: var(--color-sky-blue);
+  background: #6196bd;
 }
 
 .colabo-poll-shape__option--color-2 .colabo-poll-shape__bar span {
-  background: var(--color-fur);
+  background: #e87961;
 }
 
 .colabo-poll-shape__option--color-3 .colabo-poll-shape__bar span {
-  background: var(--color-blue);
+  background: #4b6478;
 }
 
 .colabo-poll-shape__option--color-4 .colabo-poll-shape__bar span {
-  background: rgb(125, 22, 189);
+  background: #9c78c8;
 }
 
 .colabo-poll-shape__footer {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.5rem;
   margin-top: auto;
-  padding-top: 0.9rem;
-  border-top: 1px solid rgb(36 59 83 / 0.1);
-  color: var(--color-dark-gray);
+  padding-top: 0.7rem;
+  border-top: 1px solid #e4e7eb;
+  color: #697386;
   font-size: 0.68rem;
 }
 
-.colabo-poll-shape__footer span:last-child {
-  color: var(--color-blue);
+.colabo-poll-shape__open {
+  padding: 0.48rem 0.7rem;
+  border: 1px solid #7c3aed;
+  border-radius: 999px;
+  background: #7c3aed;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
   font-weight: 700;
 }
 
@@ -562,6 +588,7 @@
   gap: 0.75rem;
   padding: 1.5rem;
   background: #eef5f5;
+  font-family: var(--font-body);
 }
 
 .workspace-error h1 {
@@ -682,6 +709,7 @@
 }
 
 .workspace-event-form input,
+.workspace-event-form select,
 .workspace-event-form textarea {
   width: 100%;
   padding: 0.65rem 0.75rem;
@@ -699,6 +727,7 @@
 }
 
 .workspace-event-form input:focus,
+.workspace-event-form select:focus,
 .workspace-event-form textarea:focus {
   border-color: var(--color-orange);
   outline: 2px solid color-mix(in srgb, var(--color-orange) 24%, transparent);
@@ -904,7 +933,7 @@
 
 
 .workspace-poll-option--color-0 .workspace-poll-option-fill {
-  background: var(--color-orange);
+  background: var(--color-violet);
 }
 
 .workspace-poll-option--color-1 .workspace-poll-option-fill {
@@ -1059,7 +1088,762 @@
 }
 
 /* ==========================================================================
-   Responsive
+   Juntadas
+   ========================================================================== */
+
+   .colabo-event-shape {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 1.15rem 1.3rem;
+  overflow: hidden;
+  border: 1px solid #d9dde2;
+  border-radius: 1.35rem;
+  background: #fff;
+  color: #172033;
+  font-family: var(--font-body, sans-serif);
+  box-shadow: 0 10px 24px rgb(36 59 83 / 0.12);
+  pointer-events: auto;
+  user-select: none;
+}
+.colabo-event-shape__topline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #172033;
+  font-size: 0.83rem;
+}
+.colabo-event-shape__calendar {
+  display: grid;
+  width: 2.2rem;
+  height: 2.2rem;
+  place-items: center;
+  border-radius: 0.7rem;
+  background: #fae0da;
+  color: var(--color-orange);
+  font-size: 1.2rem;
+}
+.colabo-event-shape__status {
+  margin-left: 0.15rem;
+  padding: 0.28rem 0.6rem;
+  border-radius: 999px;
+  background: #d8f1df;
+  color: #23663e;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+.colabo-event-shape__status--draft,
+.colabo-event-shape__status--organizing {
+  background: #fff0d8;
+  color: #99620e;
+}
+.colabo-event-shape__status--cancelled {
+  background: #fde2e0;
+  color: #a33b37;
+}
+.colabo-event-shape__more {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  color: #697386;
+  cursor: pointer;
+  font-size: 1.25rem;
+}
+.colabo-event-shape h3 {
+  margin: 1rem 0 0.2rem;
+  overflow: hidden;
+  font-family: var(--font-title);
+  font-size: 1.35rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.colabo-event-shape__description {
+  min-height: 1.25rem;
+  overflow: hidden;
+  color: #697386;
+  font-size: 0.79rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.colabo-event-shape__rule {
+  height: 1px;
+  margin: 0.85rem 0;
+  background: #e4e7eb;
+}
+.colabo-event-shape__facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+.colabo-event-shape__facts > div,
+.colabo-event-shape__people {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.colabo-event-shape__facts b,
+.colabo-event-shape__facts small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.colabo-event-shape__facts b {
+  font-size: 0.75rem;
+}
+.colabo-event-shape__facts small {
+  margin-top: 0.15rem;
+  color: #697386;
+  font-size: 0.67rem;
+}
+.colabo-event-shape__fact-icon {
+  color: #697386;
+  font-size: 1.05rem;
+}
+.colabo-event-shape__people {
+  align-items: center;
+  font-size: 0.8rem;
+}
+.colabo-event-shape__avatars {
+  display: flex;
+  margin: 0.5rem 0 0 1.5rem;
+}
+.colabo-event-shape__avatars span {
+  display: grid;
+  width: 1.8rem;
+  height: 1.8rem;
+  margin-left: -0.25rem;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--color-sky-blue);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.colabo-event-shape__avatars span:nth-child(2n) {
+  background: var(--color-orange);
+}
+.colabo-event-shape__avatars span:nth-child(3n) {
+  background: #758f83;
+}
+.colabo-event-shape__extra {
+  background: #edf0f4 !important;
+  color: #697386 !important;
+}
+.colabo-event-shape__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding-top: 0.7rem;
+}
+.colabo-event-shape__actions button {
+  padding: 0.48rem 0.7rem;
+  border: 1px solid #b7bdc6;
+  border-radius: 999px;
+  background: #fff;
+  color: #364152;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.colabo-event-shape__actions button:last-child {
+  border-color: var(--color-orange);
+  background: var(--color-orange);
+  color: #fff;
+}
+.workspace-detail-grid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem 0.6rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid #e4e7eb;
+  border-bottom: 1px solid #e4e7eb;
+  font-family: var(--font-body);
+}
+.workspace-detail-grid span {
+  color: var(--color-orange);
+  font-size: 1.1rem;
+}
+.workspace-detail-grid b,
+.workspace-detail-grid small {
+  display: block;
+}
+.workspace-detail-grid b {
+  font-size: 0.82rem;
+}
+.workspace-detail-grid small {
+  margin-top: 0.15rem;
+  color: #697386;
+  font-size: 0.7rem;
+}
+.workspace-attendance-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  color: #243b53;
+  font-size: 0.8rem;
+}
+.workspace-attendance-summary span {
+  color: #697386;
+  font-size: 0.7rem;
+}
+.workspace-attendance-actions {
+  display: flex;
+  gap: 0.35rem;
+  margin: 0.7rem 0 1rem;
+}
+.workspace-attendance-actions button {
+  flex: 1;
+  padding: 0.55rem 0.35rem;
+  border: 1px solid #d2d7de;
+  border-radius: 0.65rem;
+  background: #fff;
+  color: #526071;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.7rem;
+  font-family: var(--font-body);
+}
+.workspace-attendance-actions button.is-active {
+  border-color: var(--color-orange);
+  background: #fff1ed;
+  color: var(--color-orange);
+  font-weight: 800;
+}
+.workspace-attendance-list {
+  display: grid;
+  gap: 0.45rem;
+  max-height: 12rem;
+  overflow-y: auto;
+}
+.workspace-attendance-list > div {
+  display: grid;
+  grid-template-columns: 1.8rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+.workspace-attendance-avatar {
+  display: grid;
+  width: 1.8rem;
+  height: 1.8rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #dcecf4;
+  color: #287ca3;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+.workspace-attendance-list b {
+  overflow: hidden;
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.workspace-attendance-list small {
+  color: #697386;
+  font-size: 0.64rem;
+}
+@media (max-width: 520px) {
+  .colabo-event-shape {
+    padding: 0.9rem;
+  }
+  .colabo-event-shape__facts {
+    gap: 0.5rem;
+  }
+  .colabo-event-shape h3 {
+    font-size: 1.15rem;
+  }
+}
+
+/* ==========================================================================
+   Tareas
+   ==========================================================================
+*/
+
+.workspace-task-panel {
+  border-top: 4px solid #6196bd;
+}
+
+.workspace-task-label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.workspace-task-assignees {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.workspace-task-assignees button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0.3rem 0.65rem 0.3rem 0.3rem;
+  border: 1px solid #dce5eb;
+  border-radius: 999px;
+  background: #fff;
+  color: #364152;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: left;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.workspace-task-assignees button > span {
+  display: grid;
+  flex: 0 0 1.75rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #dcecf4;
+  color: #287ca3;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.workspace-task-assignees button:hover,
+.workspace-task-assignees button:focus-visible {
+  border-color: #6196bd;
+  outline: 2px solid rgb(97 150 189 / 18%);
+  outline-offset: 1px;
+}
+
+.workspace-task-assignees button.is-selected {
+  border-color: #6196bd;
+  background: #edf6fb;
+}
+
+.workspace-task-assignees button.is-selected > span {
+  background: #6196bd;
+  color: #fff;
+}
+
+.workspace-tasks-list button small {
+  color: #6196bd;
+}
+
+.colabo-task-shape {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 1.15rem 1.3rem;
+  overflow: hidden;
+  color: #172033;
+  background: #fff;
+  border: 1px solid #d9dde2;
+  border-radius: 1.35rem;
+  box-shadow: 0 10px 24px rgb(36 59 83 / 0.12);
+  font-family: var(--font-body, sans-serif);
+  pointer-events: auto;
+  user-select: none;
+}
+
+.colabo-task-shape__topline,
+.colabo-task-shape__meta,
+.colabo-task-shape__progress > div,
+.colabo-task-shape__actions {
+  display: flex;
+  align-items: center;
+}
+
+.colabo-task-shape__topline {
+  gap: 0.5rem;
+  min-height: 2.2rem;
+  color: #172033;
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+
+.colabo-task-shape__icon {
+  display: grid;
+  width: 2.2rem;
+  height: 2.2rem;
+  place-items: center;
+  border-radius: 0.7rem;
+  background: #dcecf4;
+  color: #287ca3;
+}
+
+.colabo-task-shape__icon img {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.colabo-task-shape__status {
+  margin-left: 0.15rem;
+  padding: 0.28rem 0.6rem;
+  border-radius: 999px;
+  background: #eef0f3;
+  color: #596575;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.colabo-task-shape__status--in_progress {
+  background: #fff0d8;
+  color: #99620e;
+}
+
+.colabo-task-shape__status--completed {
+  background: #e6f4eb;
+  color: #367352;
+}
+
+.colabo-task-shape__status--cancelled {
+  background: #f9e9e9;
+  color: #8a4d4d;
+}
+
+.colabo-task-shape__more {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #697386;
+  cursor: pointer;
+  font-size: 1.25rem;
+}
+
+.colabo-task-shape h3 {
+  margin: 0.8rem 0 0.25rem;
+  overflow: hidden;
+  color: #172033;
+  font-family: var(--font-title, sans-serif);
+  font-size: 1.2rem;
+  line-height: 1.18;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.colabo-task-shape__description {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: #697386;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.colabo-task-shape__meta {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-height: 1.8rem;
+  margin-top: 0.65rem;
+  color: #697386;
+  font-size: 0.7rem;
+}
+
+.colabo-task-shape__due {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.colabo-task-shape__due > span {
+  font-size: 1.3em;
+}
+
+.colabo-task-shape__avatars {
+  display: flex;
+  align-items: center;
+  margin-left: 0.15rem;
+}
+
+.colabo-task-shape__avatars span {
+  display: grid;
+  width: 1.65rem;
+  height: 1.65rem;
+  margin-left: -0.3rem;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--color-sky-blue);
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 800;
+}
+
+.colabo-task-shape__avatars span:nth-child(2n) {
+  background: #287ca3;
+}
+
+.colabo-task-shape__avatars .colabo-task-shape__extra {
+  background: #edf0f4;
+  color: #697386;
+}
+
+.colabo-task-shape__progress {
+  margin-top: 0.6rem;
+  color: #516875;
+  font-size: 0.68rem;
+}
+
+.colabo-task-shape__progress > div {
+  justify-content: space-between;
+  margin-bottom: 0.3rem;
+}
+
+.colabo-task-shape__progress-track {
+  display: block;
+  height: 0.45rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e3edf2;
+}
+
+.colabo-task-shape__progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #6196bd;
+}
+
+.colabo-task-shape__actions {
+  justify-content: flex-end;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding-top: 0.7rem;
+  border-top: 1px solid #e4e7eb;
+}
+
+.colabo-task-shape__actions button {
+  padding: 0.48rem 0.7rem;
+  border: 1px solid #b7bdc6;
+  border-radius: 999px;
+  background: #fff;
+  color: #364152;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.colabo-task-shape__actions button:last-child {
+  border-color: #6196bd;
+  background: #6196bd;
+  color: #fff;
+}
+
+.workspace-task-detail__status {
+  display: inline-flex;
+  align-self: flex-start;
+  margin-bottom: 12px;
+  padding: 6px 10px;
+  color: #527b98;
+  background: #eaf3f8;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.workspace-task-detail__status--completed {
+  color: #367352;
+  background: #e6f4eb;
+}
+
+.workspace-task-detail__status--cancelled {
+  color: #8a4d4d;
+  background: #f9e9e9;
+}
+
+.workspace-task-detail__facts,
+.workspace-task-detail__assignees,
+.workspace-task-progress,
+.workspace-task-detail__quick-status,
+.workspace-subtasks,
+.workspace-subtask-form {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 18px;
+}
+
+.workspace-task-detail__facts {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  color: #536b78;
+  font-size: 13px;
+}
+
+.workspace-task-detail__assignees > strong,
+.workspace-task-detail__quick-status > strong,
+.workspace-subtask-form > strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #2d414e;
+  font-size: 13px;
+}
+
+.workspace-subtask-form input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid rgb(36 59 83 / 0.16);
+  border-radius: 0.7rem;
+  background: #fff;
+  color: var(--color-black);
+  font: inherit;
+  font-size: 0.85rem;
+  font-family: var(--font-body);
+}
+
+.workspace-subtask-form input:focus {
+  border-color: #6196bd;
+  outline: 2px solid rgb(97 150 189 / 24%);
+}
+
+.workspace-task-detail__assignees > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.workspace-task-detail__assignees span,
+.workspace-subtask__assignee {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  color: #fff;
+  background: #6196bd;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.workspace-task-detail__assignees small {
+  color: #687983;
+}
+
+.workspace-task-progress > div {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 7px;
+  color: #526875;
+  font-size: 12px;
+}
+
+.workspace-task-progress > span {
+  display: block;
+  height: 8px;
+  overflow: hidden;
+  background: #e3edf2;
+  border-radius: 999px;
+}
+
+.workspace-task-progress i {
+  display: block;
+  height: 100%;
+  background: #6196bd;
+  border-radius: inherit;
+}
+
+.workspace-task-detail__quick-status > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.workspace-task-detail__quick-status button {
+  padding: 7px 4px;
+  color: #60737d;
+  background: #f3f6f7;
+  border: 1px solid #e0e8eb;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 10px;
+}
+
+.workspace-task-detail__quick-status button.is-active {
+  color: #fff;
+  background: #6196bd;
+  border-color: #6196bd;
+}
+
+.workspace-subtasks__heading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: #2d414e;
+  font-size: 13px;
+}
+
+.workspace-subtask {
+  display: grid;
+  grid-template-columns: 24px 1fr 24px;
+  gap: 8px;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid #edf1f3;
+}
+
+.workspace-subtask__check,
+.workspace-subtask__delete {
+  display: grid;
+  width: 23px;
+  height: 23px;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.workspace-subtask__check {
+  color: #fff;
+  background: #fff;
+  border: 1px solid #b4c7d1;
+}
+
+.workspace-subtask__check.is-complete {
+  background: #6196bd;
+  border-color: #6196bd;
+}
+
+.workspace-subtask b,
+.workspace-subtask small {
+  display: block;
+}
+
+.workspace-subtask b {
+  color: #344955;
+  font-size: 12px;
+}
+
+.workspace-subtask small {
+  margin-top: 2px;
+  color: #87949b;
+  font-size: 10px;
+}
+
+.workspace-subtask__delete {
+  color: #a06a6a;
+  background: transparent;
+  border: 0;
+  font-size: 17px;
+}
+
+
+/* ==========================================================================
+    Responsive
    ========================================================================== */
 
 @media (max-width: 800px) {

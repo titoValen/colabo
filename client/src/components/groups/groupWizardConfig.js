@@ -28,6 +28,11 @@ export const GROUP_CATEGORIES = [
   "Otros",
 ];
 
+export const parseGroupCategories = (value) =>
+  typeof value === "string" ? value.split(", ").filter(Boolean) : [];
+
+export const formatGroupCategories = (categories) => categories.join(", ");
+
 export const GROUP_COLORS = [
   { value: "#cb4528", label: "Terracota" },
   { value: "#e87961", label: "Coral" },
@@ -98,7 +103,7 @@ export const INITIAL_FORM = {
   identity: {
     name: "",
     description: "",
-    category: GROUP_CATEGORIES[0],
+    category: [GROUP_CATEGORIES[0]],
     color: DEFAULT_GROUP_COLOR,
     avatarPreset: AVATAR_PRESETS[0].key,
     avatar: { file: null, preview: null },

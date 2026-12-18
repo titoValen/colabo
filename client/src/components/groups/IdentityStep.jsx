@@ -69,7 +69,7 @@ export default function IdentityStep({
         <GroupPreview
           name={value.name.trim()}
           description={value.description.trim()}
-          category={value.category}
+          category={value.category.join(", ")}
           color={value.color}
           preset={value.avatarPreset}
           avatarUrl={value.avatar.preview}
@@ -128,6 +128,8 @@ export default function IdentityStep({
             value: category,
             label: category,
           }))}
+          multiple
+          error={errors.category}
           value={value.category}
           onChange={(category) => onChange({ category })}
         />

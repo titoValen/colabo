@@ -6,9 +6,15 @@ export default function ChoiceGroup({
   value,
   onChange,
   variant = "chip",
+  multiple = false,
+  error,
 }) {
+  const errorId = `${name}-error`;
+
   return (
-    <fieldset className={`choice-group choice-group--${variant}`}>
+    <fieldset
+      className={`choice-group choice-group--${variant}${multiple ? " choice-group--multiple" : ""}`}
+    >
       <legend className="wizard-label">
         {legend}
         {tag && (
@@ -18,26 +24,47 @@ export default function ChoiceGroup({
         )}
       </legend>
       <div className="choice-options">
-        {options.map((option) => (
-          <label
-            key={option.value}
-            className={`choice${value === option.value ? " is-selected" : ""}`}
-          >
-            <input
-              type="radio"
-              name={name}
-              value={option.value}
-              checked={value === option.value}
-              onChange={() => onChange(option.value)}
-            />
-            <span className="choice-check" aria-hidden="true" />
-            <span className="choice-text">
-              <span className="choice-label">{option.label}</span>
-              {option.hint && <span className="choice-hint">{option.hint}</span>}
-            </span>
-          </label>
-        ))}
+        {options.map((option) => {
+          const isSelected = multiple
+            ? value.includes(option.value)
+            : value === option.value;
+
+          return (
+            <label
+              key={option.value}
+              className={`choice${isSelected ? " is-selected" : ""}`}
+            >
+              <input
+                type={multiple ? "checkbox" : "radio"}
+                name={name}
+                value={option.value}
+                checked={isSelected}
+                aria-invalid={Boolean(error)}
+                aria-describedby={error ? errorId : undefined}
+                onChange={() => {
+                  if (!multiple) {
+                    onChange(option.value);
+                  } else if (isSelected) {
+                    onChange(value.filter((item) => item !== option.value));
+                  } else {
+                    onChange([...value, option.value]);
+                  }
+                }}
+              />
+              <span className="choice-check" aria-hidden="true" />
+              <span className="choice-text">
+                <span className="choice-label">{option.label}</span>
+                {option.hint && <span className="choice-hint">{option.hint}</span>}
+              </span>
+            </label>
+          );
+        })}
       </div>
+      {error && (
+        <p id={errorId} className="wizard-error" role="alert">
+          {error}
+        </p>
+      )}
     </fieldset>
   );
 }

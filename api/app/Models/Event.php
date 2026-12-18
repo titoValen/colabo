@@ -9,10 +9,23 @@ class Event extends Model
     protected $table = 'events';
     public $timestamps = false;
 
-    protected $fillable = ['title', 'description', 'starts_at', 'group_id', 'creator_id'];
+    protected $fillable = [
+        'title',
+        'description',
+        'starts_at',
+        'group_id',
+        'creator_id',
+        'status',
+        'location_name',
+        'location_address',
+        'position_x',
+        'position_y',
+    ];
 
     protected $casts = [
         'starts_at' => 'datetime',
+        'position_x' => 'float',
+        'position_y' => 'float',
     ];
 
     public function creator()
@@ -28,6 +41,11 @@ class Event extends Model
     public function calendarSyncs()
     {
         return $this->hasMany(CalendarSync::class, 'event_id', 'id');
+    }
+
+    public function attendances()
+    {
+        return $this->hasMany(EventAttendance::class, 'event_id');
     }
 
     public function reminders()

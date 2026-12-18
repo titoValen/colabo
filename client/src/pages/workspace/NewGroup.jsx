@@ -12,6 +12,7 @@ import SuccessScreen from "@components/groups/SuccessScreen";
 import WizardStepper from "@components/groups/WizardStepper";
 import {
   INITIAL_FORM,
+  parseGroupCategories,
   REVIEW_STEP,
   SUCCESS_STEP,
   WIZARD_STEPS,
@@ -66,7 +67,7 @@ export default function NewGroup() {
           identity: {
             name: group.name ?? "",
             description: group.description ?? "",
-            category: group.type ?? "Otros",
+            category: parseGroupCategories(group.type ?? "Otros"),
             color: group.color,
             avatarPreset: group.avatar_preset,
             avatar: { file: null, preview: group.avatar_url },

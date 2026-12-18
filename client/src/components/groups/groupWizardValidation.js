@@ -36,7 +36,7 @@ export function validateInvitee(value, invitees, memberLimit) {
   return "";
 }
 
-export function validateIdentity({ name, description }) {
+export function validateIdentity({ name, description, category }) {
   const errors = {};
 
   if (!name.trim()) errors.name = "Coloca un nombre para tu grupo.";
@@ -45,6 +45,9 @@ export function validateIdentity({ name, description }) {
   }
   if (description.length > 500) {
     errors.description = "La descripción puede tener hasta 500 caracteres.";
+  }
+  if (category.length === 0) {
+    errors.category = "Selecciona al menos una categoría.";
   }
 
   return errors;
@@ -109,7 +112,7 @@ export function buildGroupPayload({ identity, members, organization }) {
   return {
     name: identity.name.trim(),
     description: identity.description.trim() || null,
-    category: identity.category,
+    category: identity.category.join(", "),
     color: identity.color,
     avatar_preset: identity.avatarPreset,
     member_limit: members.memberLimit,

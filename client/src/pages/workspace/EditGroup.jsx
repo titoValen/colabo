@@ -5,6 +5,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { apiFetch } from "@/services/api";
 import AppLayout from "@components/layout/AppLayout";
 import Loading from "@components/shared/Loading";
+import ChoiceGroup from "@components/groups/ChoiceGroup";
 import GroupAvatar from "@components/groups/GroupAvatar";
 import {
   AVATAR_PRESETS,
@@ -12,7 +13,9 @@ import {
   GROUP_COLORS,
   MEMBER_LIMIT_FREE,
   MEMBER_LIMIT_MIN,
+  formatGroupCategories,
   getPresetIcon,
+  parseGroupCategories,
 } from "@components/groups/groupWizardConfig";
 import { validateImage } from "@components/groups/groupWizardValidation";
 import "@/styles/groups/group-wizard.css";
@@ -47,7 +50,7 @@ export default function EditGroup() {
         setForm({
           name: group.name ?? "",
           description: group.description ?? "",
-          category: group.type ?? "Otros",
+          category: parseGroupCategories(group.type ?? "Otros"),
           color: group.color,
           avatarPreset: group.avatar_preset,
           memberLimit: group.member_limit,
@@ -97,6 +100,10 @@ export default function EditGroup() {
       setError("El nombre del grupo es obligatorio.");
       return;
     }
+    if (form.category.length === 0) {
+      setError("Selecciona al menos una categoría.");
+      return;
+    }
 
     setSaving(true);
     setError("");
@@ -106,7 +113,7 @@ export default function EditGroup() {
       const payload = {
         name: form.name.trim(),
         description: form.description.trim() || null,
-        category: form.category,
+        category: formatGroupCategories(form.category),
         color: form.color,
         avatar_preset: form.avatarPreset,
         member_limit: form.memberLimit,
@@ -220,18 +227,17 @@ export default function EditGroup() {
                 onChange={(event) => update({ description: event.target.value })}
               />
             </label>
-            <label>
-              <span>Categoría</span>
-              <select
-                className="wizard-input"
-                value={form.category}
-                onChange={(event) => update({ category: event.target.value })}
-              >
-                {GROUP_CATEGORIES.map((category) => (
-                  <option key={category}>{category}</option>
-                ))}
-              </select>
-            </label>
+            <ChoiceGroup
+              name="group-category"
+              legend="Categorías"
+              options={GROUP_CATEGORIES.map((category) => ({
+                value: category,
+                label: category,
+              }))}
+              multiple
+              value={form.category}
+              onChange={(category) => update({ category })}
+            />
           </div>
 
           <fieldset className="edit-group-fieldset">

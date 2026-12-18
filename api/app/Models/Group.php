@@ -80,6 +80,11 @@ class Group extends Model
         return $this->hasMany(Agreement::class, 'group_id', 'id');
     }
 
+    public function tasks()
+    {
+        return $this->hasMany(Task::class, 'group_id', 'id');
+    }
+
     public function expenses()
     {
         return $this->hasMany(Expense::class, 'group_id', 'id');
