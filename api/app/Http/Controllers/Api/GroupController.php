@@ -138,6 +138,7 @@ class GroupController extends Controller
             'goals' => $group->goals()->get(),
             'rules' => $group->rules()->get(),
             'events' => $group->events()->with('attendances.user')->orderBy('starts_at')->get(),
+            'work_tasks' => $group->tasks()->with(['assignees', 'subtasks.assignees'])->orderBy('id')->get(),
             'tasks' => $group->agreements()->orderBy('id')->get(),
             'invitations' => $role === 'admin' ? $group->invitations()->get() : [],
         ]);

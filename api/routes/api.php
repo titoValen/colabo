@@ -5,11 +5,14 @@ use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\EventController;
 use App\Http\Controllers\Api\GroupController;
 use App\Http\Controllers\Api\MessageController;
+use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\OnboardingController;
 use App\Http\Controllers\Api\PollController;
 use App\Http\Controllers\Api\PresenceController;
+use App\Http\Controllers\Api\PushSubscriptionController;
 use App\Http\Controllers\Api\PasswordController;
 use App\Http\Controllers\Api\ProfileController;
+use App\Http\Controllers\Api\TaskController;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/register', [AuthController::class, 'register']);
@@ -30,6 +33,17 @@ Route::middleware('auth:sanctum')->group(function () {
   Route::patch('/events/{event}/attendance', [EventController::class, 'attendance']);
   Route::patch('/events/{event}/position', [EventController::class, 'position']);
 
+  Route::get('/groups/{group}/tasks', [TaskController::class, 'index']);
+  Route::post('/tasks', [TaskController::class, 'store']);
+  Route::get('/tasks/{task}', [TaskController::class, 'show']);
+  Route::patch('/tasks/{task}', [TaskController::class, 'update']);
+  Route::delete('/tasks/{task}', [TaskController::class, 'destroy']);
+  Route::patch('/tasks/{task}/position', [TaskController::class, 'position']);
+  Route::post('/tasks/{task}/subtasks', [TaskController::class, 'storeSubtask']);
+  Route::patch('/tasks/{task}/subtasks/reorder', [TaskController::class, 'reorderSubtasks']);
+  Route::patch('/subtasks/{subtask}', [TaskController::class, 'updateSubtask']);
+  Route::delete('/subtasks/{subtask}', [TaskController::class, 'destroySubtask']);
+
   Route::get('/groups/{group}/polls', [PollController::class, 'index']);
   Route::post('/groups/{group}/polls', [PollController::class, 'store']);
   Route::get('/polls/{poll}', [PollController::class, 'show']);
@@ -42,7 +56,6 @@ Route::middleware('auth:sanctum')->group(function () {
   Route::post('/groups/{group}/images', [GroupController::class, 'storeImages']);
 
   Route::post('/messages', [MessageController::class, 'store']);
-  Route::post('/presence/heartbeat', [PresenceController::class, 'heartbeat']);
 
   Route::get('/dashboard/summary', [DashboardController::class, 'summary']);
   Route::get('/dashboard/search', [DashboardController::class, 'search']);

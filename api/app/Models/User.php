@@ -5,14 +5,17 @@ namespace App\Models;
 use Illuminate\Contracts\Auth\CanResetPassword;
 use Illuminate\Auth\Passwords\CanResetPassword as CanResetPasswordTrait;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use App\Notifications\ResetPasswordNotification;
 use Laravel\Sanctum\HasApiTokens;
+use NotificationChannels\WebPush\HasPushSubscriptions;
 
 class User extends Authenticatable implements CanResetPassword
 {
-    use HasApiTokens, CanResetPasswordTrait;
+    use HasApiTokens, CanResetPasswordTrait, Notifiable, HasPushSubscriptions;
 
     protected $table = 'users';
-    protected $fillable = ['name', 'email', 'password', 'location', 'bio', 'onboarding_completed'];
+    protected $fillable = ['name', 'email', 'password', 'location', 'bio', 'notifications_enabled', 'onboarding_completed'];
 
     protected $hidden = ['password'];
 
@@ -21,8 +24,14 @@ class User extends Authenticatable implements CanResetPassword
 
     protected $casts = [
         'password' => 'hashed',
+        'notifications_enabled' => 'boolean',
         'onboarding_completed' => 'boolean',
     ];
+
+    public function sendPasswordResetNotification($token): void
+    {
+        $this->notify(new ResetPasswordNotification($token));
+    }
 
     public function avatarPreference()
     {
@@ -44,6 +53,11 @@ class User extends Authenticatable implements CanResetPassword
     public function createdAgreements()
     {
         return $this->hasMany(Agreement::class, 'creator_id', 'id');
+    }
+
+    public function tasks()
+    {
+        return $this->hasMany(Task::class, 'creator_id', 'id');
     }
 
     public function messages()
