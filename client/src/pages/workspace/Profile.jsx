@@ -5,7 +5,6 @@ import AppLayout from "@components/layout/AppLayout";
 import ProfileSummary from "@components/profile/ProfileSummary";
 import ProfilePersonalInfo from "@components/profile/ProfilePersonalInfo";
 import ProfileSecurity from "@components/profile/ProfileSecurity";
-import ProfilePreferences from "@components/profile/ProfilePreferences";
 import ProfileCustomization from "@components/profile/ProfileCustomization";
 import "@/styles/profile/profile.css";
 
@@ -90,9 +89,6 @@ export default function Profile() {
         </div>
 
         <div className="profile-grid-col">
-          <ProfilePreferences
-            initialNotificationsEnabled={user?.notifications_enabled ?? true}
-          />
           <ProfileCustomization
             name={user?.name}
             seed={user?.email}

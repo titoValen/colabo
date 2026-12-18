@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('password');
             $table->string('location')->nullable();
             $table->string('bio', 500)->nullable();
-            $table->boolean('notifications_enabled')->default(true);
+            
             $table->timestamps();
         });
     }

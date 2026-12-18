@@ -7,8 +7,6 @@ use App\Models\Message;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use App\Jobs\DispatchUserNotification;
-use App\Models\Notification;
 
 class MessageController extends Controller
 {
@@ -47,20 +45,7 @@ class MessageController extends Controller
                 $recipientIds->map(fn($id) => ['user_id' => $id])->all()
             ));
 
-            foreach ($recipientIds as $recipientId) {
-                $notification = Notification::create([
-                    'user_id' => $recipientId,
-                    'type' => 'group_message',
-                    'data' => [
-                        'message_id' => $message->id,
-                        'group_id' => $message->group_id,
-                        'from' => $user->name,
-                        'preview' => mb_substr($message->content, 0, 120),
-                    ],
-                ]);
-
-                DispatchUserNotification::dispatch($notification->id)->afterCommit();
-            }
+            
 
             return $message;
         });
