@@ -12,8 +12,7 @@ export default function GroupAvatar({
     <span
       className={`group-avatar group-avatar--${size}`}
       style={{ backgroundColor: color }}
-      role="img"
-      aria-label={name ? `Imagen del grupo ${name}` : "Imagen del grupo"}
+      aria-hidden="true"
     >
       {imageUrl ? (
         <img className="group-avatar-photo" src={imageUrl} alt="" />

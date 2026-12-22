@@ -57,6 +57,7 @@ export default function DashboardUserMenu() {
         <img
           src={ChevronIcon}
           className={`dashboard-user-chevron${isOpen ? " is-open" : ""}`}
+          alt=""
         />
       </button>
 

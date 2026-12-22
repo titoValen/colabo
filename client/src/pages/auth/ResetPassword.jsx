@@ -68,7 +68,7 @@ export default function ResetPassword() {
     <main className="auth-page auth-page-centered">
       <section className="auth-panel" aria-labelledby="auth-title">
         <figure className="auth-logo">
-          <img src={Logo} alt="Logo de Colabo" />
+          <img src={Logo} alt="Colabo" />
         </figure>
         <h1 id="auth-title">Nueva contraseña</h1>
         {error("general")}

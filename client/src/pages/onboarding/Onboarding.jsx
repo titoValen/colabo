@@ -115,7 +115,7 @@ export default function Onboarding() {
     <main className="onboarding-page">
       <section className="onboarding-panel" aria-labelledby="onboarding-title">
         <figure className="onboarding-logo">
-          <img src={Logo} alt="Logo de Colabo" />
+          <img src={Logo} alt="Colabo" />
         </figure>
         <h1 id="onboarding-title">Empecemos a organizar</h1>
         <p className="onboarding-intro">
@@ -256,7 +256,7 @@ export default function Onboarding() {
                 <figure>
                   <img
                     src={ArrowLeft}
-                    alt="Icono de una flecha hacia la izquierda que indica cómo volver al paso anterior"
+                    alt=""
                   />
                 </figure>
                 <span>Volver</span>

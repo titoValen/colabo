@@ -22,28 +22,24 @@ export default function DashboardSummaryCards({ summary, loading, error }) {
       value: show(summary?.groups?.total),
       detail: loading || error ? "" : `${summary?.groups?.active ?? 0} tienen tareas pendientes`,
       icon: IconGroups,
-      alt: "Icono de equipo",
     },
     {
       title: "Tareas pendientes",
       value: show(summary?.pending_tasks),
       detail: "En todos mis grupos",
       icon: IconPending,
-      alt: "Icono de tarea pendiente",
     },
     {
       title: "Próximos eventos",
       value: show(summary?.upcoming_events),
       detail: "Esta semana",
       icon: IconEvent,
-      alt: "Icono de evento",
     },
     {
       title: "Compromisos cumplidos",
       value: commitmentValue,
       detail: commitmentDetail,
       icon: IconTasks,
-      alt: "Icono de compromisos cumplidos",
     },
   ];
 
@@ -57,7 +53,7 @@ export default function DashboardSummaryCards({ summary, loading, error }) {
       {cards.map((card) => (
         <article key={card.title} className="dashboard-summary-card">
           <figure className="dashboard-summary-figure">
-            <img className="dashboard-summary-image" src={card.icon} alt={card.alt} />
+            <img className="dashboard-summary-image" src={card.icon} alt="" />
           </figure>
           <h2 className="dashboard-summary-card-title">{card.title}</h2>
           <strong className="dashboard-summary-card-value">{card.value}</strong>

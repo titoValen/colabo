@@ -14,49 +14,42 @@ const NAV_ITEMS = [
     label: "Inicio",
     name: "dashboard",
     icon: HomeIcon,
-    alt: "Icono Inicio",
     path: "/dashboard",
   },
   {
     label: "Mis grupos",
     name: "grupos",
     icon: GroupsIcon,
-    alt: "Icono Mis grupos",
     path: "/grupos",
   },
   {
     label: "Tareas",
     name: "tareas",
     icon: TasksIcon,
-    alt: "Icono Tareas",
     path: "/tareas",
   },
   {
     label: "Eventos",
     name: "eventos",
     icon: EventsIcon,
-    alt: "Icono Eventos",
     path: "/eventos",
   },
   {
     label: "Gastos",
     name: "gastos",
     icon: ExpensesIcon,
-    alt: "Icono Gastos",
     path: "/gastos",
   },
   {
     label: "Acuerdos",
     name: "acuerdos",
     icon: AgreementsIcon,
-    alt: "Icono Acuerdos",
     path: "/acuerdos",
   },
   {
     label: "Perfil",
     name: "perfil",
     icon: ProfileIcon,
-    alt: "Icono ",
     path: "/perfil",
   },
 ];
@@ -96,14 +89,14 @@ export default function AppSidebar({ isOpen, onToggle, onNavigate }) {
 
       <nav className="app-nav" aria-label="Navegación principal">
         <ul className="app-nav-list">
-          {NAV_ITEMS.map(({ label, icon, alt, path }) => (
+          {NAV_ITEMS.map(({ label, icon, path }) => (
             <li key={path}>
               <NavLink
                 to={path}
                 className={currentSection?.path === path ? "app-nav-link active" : "app-nav-link"}
                 onClick={onNavigate}
               >
-                <img src={icon} alt={alt} />
+                <img src={icon} alt="" />
                 <span>{label}</span>
               </NavLink>
             </li>

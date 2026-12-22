@@ -45,7 +45,7 @@ export default function AppLayout({ children }) {
                 <img
                   className="app-sidebar-open-logo-img"
                   src={ColaboLogo}
-                  alt="Colabo"
+                  alt=""
                 />
               </figure>
               <figure className="app-sidebar-open-figure app-sidebar-open-icon">

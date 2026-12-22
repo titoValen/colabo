@@ -14,7 +14,7 @@ export default function Header() {
     <header className="header">
       <Link className="header-brand" to="/" onClick={closeMenu}>
         <figure>
-          <img src={LogoColabo} alt="Logo de Colabo" />
+          <img src={LogoColabo} alt="Colabo, página de inicio" />
         </figure>
       </Link>
       <button
