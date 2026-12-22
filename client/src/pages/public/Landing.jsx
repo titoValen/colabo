@@ -8,7 +8,6 @@ import ComparacionDespues from "@/assets/illustration/colabo_despues_comparacion
 import AcuerdoVisible from "@/assets/icons/eye.svg";
 import PlanCompartido from "@/assets/icons/equipment.svg";
 import InvitarPersona from "@/assets/icons/invite_person.svg";
-import ArrowRightWhite from "@/assets/icons/arrow_right-white.svg";
 import ArrowRightBlack from "@/assets/icons/arrow_right-black.svg";
 import ArrowDown from "@/assets/icons/arrow_down.svg";
 import Paso1 from "@/assets/illustration/colabo_paso_1.webp";
@@ -33,7 +32,7 @@ export default function Landing() {
             >
               Empezar ahora
               <figure className="landing-action-figure">
-                <img src={ArrowRightWhite} alt="" />
+                <img src={ArrowRightBlack} alt="" />
               </figure>
             </Link>
             <a
