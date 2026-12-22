@@ -37,7 +37,7 @@ export default function ForgotPassword() {
     <main className="auth-page auth-page-centered">
       <section className="auth-panel" aria-labelledby="auth-title">
         <figure className="auth-logo">
-          <img src={Logo} alt="Logo de Colabo" />
+          <img src={Logo} alt="Colabo" />
         </figure>
         <h1 id="auth-title">Recuperar contraseña</h1>
         <p className="auth-description">

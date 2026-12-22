@@ -110,10 +110,10 @@ export default function Login() {
       </section>
       <section className="auth-image">
         <figure className="auth-logo auth-logo--login">
-          <img src={Logo} alt="Logo de Colabo" />
+          <img src={Logo} alt="Colabo" />
         </figure>
         <figure>
-          <img src={ColaboLogin} alt="Ilustración de Colabo" loading="lazy" />
+          <img src={ColaboLogin} alt="" loading="lazy" />
         </figure>
       </section>
     </main>

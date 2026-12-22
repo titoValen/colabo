@@ -102,15 +102,20 @@ export default function GroupCard({ group, onDeleted }) {
         <span className="group-card-footer">
           <span className="group-card-members">
             {members.map((member) => (
-              <ProfileAvatar
+              <span
                 key={member.id}
-                name={member.name}
-                seed={member.id === user?.id ? user.email : member.name}
-                shape={member.avatar_preference?.blobatar_shape}
-                color={member.avatar_preference?.avatar_color}
-                style={member.avatar_preference?.avatar_style}
-                size="sm"
-              />
+                role="img"
+                aria-label={`Avatar de ${member.name}`}
+              >
+                <ProfileAvatar
+                  name={member.name}
+                  seed={member.id === user?.id ? user.email : member.name}
+                  shape={member.avatar_preference?.blobatar_shape}
+                  color={member.avatar_preference?.avatar_color}
+                  style={member.avatar_preference?.avatar_style}
+                  size="sm"
+                />
+              </span>
             ))}
             {extraMembers > 0 && (
               <span className="group-card-more">+{extraMembers}</span>

@@ -32,7 +32,7 @@ export default function Landing() {
             >
               Empezar ahora
               <figure className="landing-action-figure">
-                <img src={ArrowRight} alt="Icono de flecha hacia la derecha" />
+                <img src={ArrowRight} alt="" />
               </figure>
             </Link>
             <a
@@ -51,7 +51,7 @@ export default function Landing() {
               <img
                 className="landing-hero-image"
                 src={Hero}
-                alt="Imagen de fondo de la página de inicio"
+                alt="Grupo de personas organizando un plan compartido en Colabo"
               />
             </picture>
           </figure>
@@ -116,13 +116,8 @@ export default function Landing() {
         </div>
         <div className="landing-how-it-works-steps">
           <article className="landing-how-it-works-step">
-            <figure
-              className="landing-how-it-works-step-image"
-              aria-label="Imagen del paso 1"
-              role="img"
-              alt="Imagen del paso 1"
-            >
-              <img src={Paso1} alt="Imagen del paso 1" />
+            <figure className="landing-how-it-works-step-image">
+              <img src={Paso1} alt="Persona creando un plan con fecha y lugar definidos" />
             </figure>
             <span className="landing-how-it-works-step-number">PASO 01</span>
             <h3 className="landing-how-it-works-step-title">Crea</h3>
@@ -131,13 +126,8 @@ export default function Landing() {
             </p>
           </article>
           <article className="landing-how-it-works-step">
-            <figure
-              className="landing-how-it-works-step-image"
-              aria-label="Imagen del paso 2"
-              role="img"
-              alt="Imagen del paso 2"
-            >
-              <img src={Paso2} alt="Imagen del paso 2" />
+            <figure className="landing-how-it-works-step-image">
+              <img src={Paso2} alt="Integrantes invitados colaboran en un plan compartido" />
             </figure>
             <span className="landing-how-it-works-step-number">PASO 02</span>
             <h3 className="landing-how-it-works-step-title">Comparte</h3>
@@ -146,13 +136,8 @@ export default function Landing() {
             </p>
           </article>
           <article className="landing-how-it-works-step">
-            <figure
-              className="landing-how-it-works-step-image"
-              aria-label="Imagen del paso 3"
-              role="img"
-              alt="Imagen del paso 3"
-            >
-              <img src={Paso3} alt="Imagen del paso 3" />
+            <figure className="landing-how-it-works-step-image">
+              <img src={Paso3} alt="Grupo organizando tareas y acuerdos para su próximo plan" />
             </figure>
             <span className="landing-how-it-works-step-number">PASO 03</span>
             <h3 className="landing-how-it-works-step-title">Organiza</h3>
@@ -177,7 +162,7 @@ export default function Landing() {
               <img
                 className="landing-feature-icon"
                 src={AcuerdoVisible}
-                alt="Icono de un ojo visible, haciendo referencia a un acuerdo visible"
+                alt=""
               />
             </figure>
             <h3 className="landing-feature-title">Acuerdos visibles</h3>
@@ -190,7 +175,7 @@ export default function Landing() {
               <img
                 className="landing-feature-icon"
                 src={PlanCompartido}
-                alt="Icono de gente alrededor, dando referencia a un plan compartido"
+                alt=""
               />
             </figure>
             <h3 className="landing-feature-title">Plan compartido</h3>
@@ -203,7 +188,7 @@ export default function Landing() {
               <img
                 className="landing-feature-icon"
                 src={InvitarPersona}
-                alt="Icono de una persona más, dando referencia a que todos deben sumarse"
+                alt=""
               />
             </figure>
             <h3 className="landing-feature-title">Todos saben cómo sumarse</h3>
@@ -237,7 +222,7 @@ export default function Landing() {
                 <img
                   className="landing-faq-question-img"
                   src={ArrowDown}
-                  alt="Icono de flecha hacia abajo"
+                  alt=""
                 />
               </figure>
             </label>
@@ -260,7 +245,7 @@ export default function Landing() {
                 <img
                   className="landing-faq-question-img"
                   src={ArrowDown}
-                  alt="Icono de flecha hacia abajo"
+                  alt=""
                 />
               </figure>
             </label>
@@ -284,7 +269,7 @@ export default function Landing() {
                 <img
                   className="landing-faq-question-img"
                   src={ArrowDown}
-                  alt="Icono de flecha hacia abajo"
+                  alt=""
                 />
               </figure>
             </label>
@@ -311,7 +296,7 @@ export default function Landing() {
                 <img
                   className="landing-faq-question-img"
                   src={ArrowDown}
-                  alt="Icono de flecha hacia abajo"
+                  alt=""
                 />
               </figure>
             </label>
@@ -335,7 +320,7 @@ export default function Landing() {
         >
           Empezar ahora
           <figure className="landing-action-figure">
-            <img src={ArrowRight} alt="Icono de flecha hacia la derecha" />
+            <img src={ArrowRight} alt="" />
           </figure>
         </Link>
       </section>

@@ -10,7 +10,7 @@ export default function Footer() {
       <div className="footer-content">
         <Link className="footer-brand" to="/">
           <figure className="footer-logo">
-            <img src={LogoColabo} alt="Logo de Colabo" />
+            <img src={LogoColabo} alt="Colabo, página de inicio" />
           </figure>
         </Link>
         <nav className="footer-nav" aria-label="Navegación del pie de página">

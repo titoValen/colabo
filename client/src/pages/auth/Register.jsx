@@ -58,10 +58,10 @@ export default function Register() {
     <main className="auth-page auth-page--register">
       <section className="auth-image">
         <figure className="auth-logo auth-logo--register">
-          <img src={Logo} alt="Logo de Colabo" />
+          <img src={Logo} alt="Colabo" />
         </figure>
         <figure>
-          <img src={ColaboLogin} alt="Ilustración de Colabo" loading="lazy" />
+          <img src={ColaboLogin} alt="" loading="lazy" />
         </figure>
       </section>
 
