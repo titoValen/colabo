@@ -8,7 +8,8 @@ import ComparacionDespues from "@/assets/illustration/colabo_despues_comparacion
 import AcuerdoVisible from "@/assets/icons/eye.svg";
 import PlanCompartido from "@/assets/icons/equipment.svg";
 import InvitarPersona from "@/assets/icons/invite_person.svg";
-import ArrowRight from "@/assets/icons/arrow_right.svg";
+import ArrowRightWhite from "@/assets/icons/arrow_right-white.svg";
+import ArrowRightBlack from "@/assets/icons/arrow_right-black.svg";
 import ArrowDown from "@/assets/icons/arrow_down.svg";
 import Paso1 from "@/assets/illustration/colabo_paso_1.webp";
 import Paso2 from "@/assets/illustration/colabo_paso_2.webp";
@@ -32,7 +33,7 @@ export default function Landing() {
             >
               Empezar ahora
               <figure className="landing-action-figure">
-                <img src={ArrowRight} alt="" />
+                <img src={ArrowRightWhite} alt="" />
               </figure>
             </Link>
             <a
@@ -320,7 +321,7 @@ export default function Landing() {
         >
           Empezar ahora
           <figure className="landing-action-figure">
-            <img src={ArrowRight} alt="" />
+            <img src={ArrowRightBlack} alt="" />
           </figure>
         </Link>
       </section>
