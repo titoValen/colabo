@@ -14,7 +14,7 @@ import "@/styles/dashboard/dashboard.css";
 import "@/styles/dashboard/summary/index.css";
 
 const VISIBLE_EVENTS_COUNT = 3;
-const SUMMARY_REFRESH_INTERVAL = 30_000;
+const SUMMARY_REFRESH_INTERVAL = 30000;
 
 export default function Dashboard() {
   const { token, user } = useAuth();
