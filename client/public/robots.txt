@@ -1,0 +1,11 @@
+User-agent: *
+Disallow: /recuperar-contrasena
+Disallow: /restablecer-contrasena
+Disallow: /onboarding
+Disallow: /dashboard
+Disallow: /grupos/
+Disallow: /tareas
+Disallow: /eventos
+Disallow: /gastos
+Disallow: /acuerdos
+Disallow: /perfil
