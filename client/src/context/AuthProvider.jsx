@@ -1,66 +1,20 @@
 import { useEffect, useState, useRef, useCallback } from "react";
 import { AuthContext } from "@/hooks/useAuth";
-import { apiFetch } from "@/services/api";
+import { apiFetch, ensureCsrfCookie } from "@/services/api";
 
 const MAX_RETRIES = 3;
 
 export default function AuthProvider({ children }) {
-  const [token, setToken] = useState(() => localStorage.getItem("token"));
-  const [user, setUser] = useState(() => {
-    const raw = localStorage.getItem("usuario");
-    return raw ? JSON.parse(raw) : null;
-  });
-  const [isCheckingSession, setIsCheckingSession] = useState(() =>
-    Boolean(localStorage.getItem("token")),
-  );
-  const [sessionError, setSessionError] = useState("");
+  const [user, setUser] = useState(null);
+  const [isCheckingSession, setIsCheckingSession] = useState(true);
+  const [sessionError, setSessionError] = useState(null);
   const [sessionRetryTrigger, setSessionRetryTrigger] = useState(0);
   const [isSessionExpired, setIsSessionExpired] = useState(false);
 
-  const saveSession = ({ token, user: authenticatedUser }) => {
-    localStorage.setItem("token", token);
-    localStorage.setItem("usuario", JSON.stringify(authenticatedUser));
-
-    setToken(token);
-    setUser(authenticatedUser);
-    setIsCheckingSession(false);
-    setSessionError("");
-    setIsSessionExpired(false);
-  };
-
   const retryTimer = useRef(null);
+  const wasAuthenticated = useRef(false);
 
-  const register = async (data) =>
-    saveSession(await apiFetch("/register", { method: "POST", body: data }));
-
-  const login = async (data) =>
-    saveSession(await apiFetch("/login", { method: "POST", body: data }));
-
-  const updateOnboardingStatus = async (body) => {
-    const response = await apiFetch("/onboarding", {
-      method: "POST",
-      body,
-      token,
-    });
-    localStorage.setItem("usuario", JSON.stringify(response.user));
-    setUser(response.user);
-    return response;
-  };
-
-  const updateProfile = async (body) => {
-    const response = await apiFetch("/profile", {
-      method: "PATCH",
-      body,
-      token,
-    });
-    localStorage.setItem("usuario", JSON.stringify(response.user));
-    setUser(response.user);
-    return response;
-  };
-
-  const completeOnboarding = (data) => updateOnboardingStatus(data);
-
-  const skipOnboarding = () => updateOnboardingStatus({ saltar: true });
+  const isAuthenticated = Boolean(user);
 
   const cancelRetry = useCallback(() => {
     if (retryTimer.current) {
@@ -69,38 +23,71 @@ export default function AuthProvider({ children }) {
     }
   }, []);
 
-  const logout = async () => {
-    try {
-      cancelRetry();
-      await apiFetch("/logout", { method: "POST", token });
-    } finally {
-      localStorage.removeItem("token");
-      localStorage.removeItem("usuario");
+  const register = async (data) => {
+    await ensureCsrfCookie();
+    const { user: created } = await apiFetch("/register", {
+      method: "POST",
+      body: data,
+    });
+    wasAuthenticated.current = true;
+    setUser(created);
+    setSessionError(null);
+    setIsSessionExpired(false);
+  };
 
-      setToken(null);
+  const login = async (data) => {
+    await ensureCsrfCookie();
+    const { user: loggedIn } = await apiFetch("/login", {
+      method: "POST",
+      body: data,
+    });
+    wasAuthenticated.current = true;
+    setUser(loggedIn);
+    setSessionError(null);
+    setIsSessionExpired(false);
+  };
+
+  const updateOnboardingStatus = async (body) => {
+    const response = await apiFetch("/onboarding", { method: "POST", body });
+    setUser(response.user);
+    return response;
+  };
+
+  const updateProfile = async (body) => {
+    const response = await apiFetch("/profile", { method: "PATCH", body });
+    setUser(response.user);
+    return response;
+  };
+
+  const completeOnboarding = (data) => updateOnboardingStatus(data);
+
+  const skipOnboarding = () => updateOnboardingStatus({ saltar: true });
+
+  const logout = async () => {
+    cancelRetry();
+    try {
+      await apiFetch("/logout", { method: "POST" });
+    } finally {
+      wasAuthenticated.current = false;
       setUser(null);
-      setSessionError("");
+      setSessionError(null);
       setIsCheckingSession(false);
     }
   };
 
   const deleteAccount = async () => {
-    await apiFetch("/account", { method: "DELETE", token });
-
+    await apiFetch("/account", { method: "DELETE" });
     cancelRetry();
-    localStorage.removeItem("token");
-    localStorage.removeItem("usuario");
-    setToken(null);
+    wasAuthenticated.current = false;
     setUser(null);
-    setSessionError("");
+    setSessionError(null);
     setIsCheckingSession(false);
   };
 
-  const clearLocalSession = useCallback(() => {
+  // Sesión vencida: estaba logueado y ahora /me responde 401 o 419.
+  const expireSession = useCallback(() => {
     cancelRetry();
-    localStorage.removeItem("token");
-    localStorage.removeItem("usuario");
-    setToken(null);
+    wasAuthenticated.current = false;
     setUser(null);
     setSessionError(null);
     setIsCheckingSession(false);
@@ -111,29 +98,31 @@ export default function AuthProvider({ children }) {
     setIsSessionExpired(false);
   }, []);
 
-  // Each execution is an independent cycle, so a retry cannot update state
-  // after the token changes or the session is closed.
+  // Verificación inicial y reintentos ante errores de red o 5xx.
+  // Un 401 no es error: significa "no hay sesión".
   useEffect(() => {
-    if (!token) return undefined;
-
     let isCancelled = false;
     let retryCount = 0;
 
     const verifySession = async () => {
       try {
-        const { user } = await apiFetch("/me", { token });
+        const { user: current } = await apiFetch("/me");
         if (isCancelled) return;
 
-        localStorage.setItem("usuario", JSON.stringify(user));
-        setUser(user);
+        wasAuthenticated.current = true;
+        setUser(current);
         setSessionError(null);
         setIsCheckingSession(false);
       } catch (error) {
         if (isCancelled) return;
 
-        // Only a 401 invalidates the session; other errors are recoverable.
-        if (error.status === 401) {
-          clearLocalSession();
+        if (error.status === 401 || error.status === 419) {
+          if (wasAuthenticated.current) {
+            expireSession();
+          } else {
+            setUser(null);
+            setIsCheckingSession(false);
+          }
           return;
         }
 
@@ -155,22 +144,20 @@ export default function AuthProvider({ children }) {
       isCancelled = true;
       cancelRetry();
     };
-  }, [token, sessionRetryTrigger, clearLocalSession, cancelRetry]);
+  }, [sessionRetryTrigger, expireSession, cancelRetry]);
 
   const retrySession = useCallback(() => {
-    if (!token) return;
-
     cancelRetry();
     setSessionError(null);
     setIsCheckingSession(true);
     setSessionRetryTrigger((count) => count + 1);
-  }, [token, cancelRetry]);
+  }, [cancelRetry]);
 
   return (
     <AuthContext.Provider
       value={{
-        token,
         user,
+        isAuthenticated,
         register,
         login,
         logout,

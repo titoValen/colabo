@@ -23,6 +23,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+cookies.txt
+body.json
 
 # API
 .DS_Store

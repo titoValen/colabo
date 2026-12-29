@@ -7,9 +7,10 @@ use App\Http\Requests\LoginRequest;
 use App\Http\Requests\RegisterRequest;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
-use Illuminate\Support\Facades\DB;
 
 class AuthController extends Controller
 {
@@ -18,37 +19,33 @@ class AuthController extends Controller
         $user = User::create([
             'name'   => $request->name,
             'email'    => $request->email,
-            'password' => $request->password,
+            'password' => Hash::make($request->password),
         ]);
-        $token = $user->createToken('colabo-token')->plainTextToken;
 
-        return response()->json([
-            'user' => $user,
-            'token' => $token,
-        ], 201);
+        Auth::guard('web')->login($user);
+        $request->session()->regenerate();
+
+        return response()->json(['user' => $user], 201);
     }
 
     public function login(LoginRequest $request)
     {
-        $user = User::where('email', $request->email)->first();
+        $guard = Auth::guard('web');
 
-        if (! $user || ! Hash::check($request->password, $user->password)) {
-            return response()->json([
-                'message' => 'Credenciales inválidas.',
-            ], 401);
+        if (! $guard->attempt($request->only('email', 'password'))) {
+            return response()->json(['message' => 'Credenciales inválidas.'], 401);
         }
 
-        $token = $user->createToken('colabo-token')->plainTextToken;
+        $request->session()->regenerate();
 
-        return response()->json([
-            'user' => $user,
-            'token' => $token,
-        ], 200);
+        return response()->json(['user' => $guard->user()], 200);
     }
 
     public function logout(Request $request)
     {
-        $request->user()->currentAccessToken()->delete();
+        Auth::guard('web')->logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
 
         return response()->json([
             'message' => 'Sesión cerrada correctamente.',

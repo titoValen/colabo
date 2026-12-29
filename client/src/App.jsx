@@ -10,13 +10,14 @@ import { Toaster } from "react-hot-toast";
 
 function AppShell() {
   const { pathname } = useLocation();
-  const { token, isCheckingSession, sessionError } = useAuth();
+  const { isAuthenticated, isCheckingSession, sessionError } = useAuth();
   const [isFontLoaded, setIsFontLoaded] = useState(false);
   const [fontError, setFontError] = useState(null);
   const [fontLoadAttempt, setFontLoadAttempt] = useState(0);
   const isAuthPage = ["/iniciar-sesion", "/registrarse"].includes(pathname);
   const isAppPage = ["/onboarding", "/dashboard"].includes(pathname);
-  const isAuthenticated = Boolean(token) && !(sessionError && !isAppPage);
+  const hasActiveSession =
+    isAuthenticated && !(sessionError && !isAppPage);
 
   useEffect(() => {
     let isCancelled = false;
@@ -75,9 +76,9 @@ function AppShell() {
   return (
     <>
       <Toaster position="top-center" />
-      {!isAuthPage && !isAuthenticated && <Header />}
+      {!isAuthPage && !hasActiveSession && <Header />}
       <AppRoutes />
-      {!isAuthPage && !isAppPage && !isAuthenticated && <Footer />}
+      {!isAuthPage && !isAppPage && !hasActiveSession && <Footer />}
     </>
   );
 }

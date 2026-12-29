@@ -51,15 +51,14 @@ const isAppRoute = (pathname) =>
 export default function AppRoutes() {
   const { pathname } = useLocation();
   const {
-    token,
     user,
+    isAuthenticated,
     isCheckingSession,
     sessionError,
     retrySession,
     isSessionExpired,
     clearSessionExpiredNotice,
   } = useAuth();
-  const isAuthenticated = Boolean(token);
   const isOnboardingCompleted = Boolean(user?.onboarding_completed);
   const sessionErrorMessage =
     typeof sessionError === "string"
